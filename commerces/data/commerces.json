@@ -164,7 +164,7 @@
   },
   "parametres": {
     "tauxCapture": 0.1,
-    "fraisServiceParPassage": 0.5,
+    "tauxFraisService": 0.03,
     "capFraisServiceMensuel": 100
   },
   "textes": {

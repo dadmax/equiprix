@@ -4,11 +4,30 @@
    de bouche, clientèle « un peu plus aisée », attractivité ×8,
    1 000 passages, panier 30 €, marge 30 %, réductions 10/10/10.
    Résultats attendus (tableur « Commerces v3 simplif ») :
-   pertes 55,81 €, marges sup 489,59 €, frais capés 100 €,
-   impact net 333,78 €/mois, +1,11 pt de CA.
-   L'implémentation en virgule flottante produit 334,43 € (+0,65 €,
-   écart d'arrondis intermédiaires du tableur) : le test valide
-   à ±1 € près et vérifie la cohérence interne exacte.
+   pertes 55,81 €, marges sup 489,59 € (inchangés).
+
+   Frais de service - modèle « 3 % du panier avant remise »
+   (décembre 2026), recalculés à la main :
+     facteur k = 30 / Σ(part clientèle × revenu)
+               = 30 / (0,0765×13 200 + 0,099×20 300 + 0,117×25 920
+                       + 0,7075×37 380) = 30 / 32 498,49 = 0,00092312
+     paniers : rouge 13 200 k = 12,1852 € ; orange 20 300 k = 18,7393 € ;
+               jaune 25 920 k = 23,9273 €
+     passages facturés = passages actuels × taux de capture 10 %
+                         + clients en plus (réduction > 0 uniquement) :
+               rouge  76,5 × 0,1 + 46,4748 = 54,1248
+               orange 99   × 0,1 + 40,0959 = 49,9959
+               jaune  117  × 0,1 + 47,3860 = 59,0860
+     frais = 3 % × panier × passages facturés :
+               rouge  0,03 × 12,1852 × 54,1248 = 19,79 €
+               orange 0,03 × 18,7393 × 49,9959 = 28,11 €
+               jaune  0,03 × 23,9273 × 59,0860 = 42,41 €
+               verte  jamais facturée          =  0,00 €
+               total 90,31 € < plafond 100 € (non capé)
+     impact net = 489,59 − 55,81 − 90,31 = 343,47 €/mois.
+   L'implémentation en virgule flottante produit 344,12 € (+0,65 €,
+   écart d'arrondis intermédiaires du tableur sur les marges) : le
+   test valide à ±1 € près et vérifie la cohérence interne exacte.
    ============================================================ */
 "use strict";
 
@@ -240,24 +259,88 @@ test("Marges supplémentaires ≈ 489,59 € (±1,10)", () => {
     assert.ok(Math.abs(r.totalMargesSup - 489.59) < 1.10, `marges ${r.totalMargesSup}`);
 });
 
-test("Frais de service capés à 100 €", () => {
+test("Paramètre : 3 % du panier avant remise, plafond 100 €/mois", () => {
+    assert.strictEqual(maître.parametres.tauxFraisService, 0.03);
+    assert.strictEqual(maître.parametres.capFraisServiceMensuel, 100);
+    assert.strictEqual(maître.parametres.fraisServiceParPassage, undefined, "ancien tarif 0,50 €/passage retiré");
+});
+
+test("Frais de service = 90,31 € (sous le plafond, non capés) - calcul à la main en tête de fichier", () => {
     const r = casReference();
-    assert.strictEqual(r.fraisTotal, 100);
-    assert.strictEqual(r.fraisCapes, true);
-    assert.ok(r.fraisTotalBrut > 100, `brut ${r.fraisTotalBrut}`);
+    assert.ok(Math.abs(r.fraisTotal - 90.31) < 0.01, `frais ${r.fraisTotal}`);
+    assert.strictEqual(r.fraisCapes, false);
+    assert.strictEqual(r.fraisTotal, r.fraisTotalBrut);
+    assert.ok(Math.abs(r.parCategorie.rouge.frais - 19.79) < 0.01, `rouge ${r.parCategorie.rouge.frais}`);
+    assert.ok(Math.abs(r.parCategorie.orange.frais - 28.11) < 0.01, `orange ${r.parCategorie.orange.frais}`);
+    assert.ok(Math.abs(r.parCategorie.jaune.frais - 42.41) < 0.01, `jaune ${r.parCategorie.jaune.frais}`);
+});
+
+test("Frais par catégorie = 3 % × panier × (passages × taux de capture + clients en plus) (exact)", () => {
+    const r = casReference();
+    for (const c of CATEGORIES_REDUITES) {
+        const x = r.parCategorie[c];
+        const attendu = 0.03 * x.panier * (x.passagesReels * maître.parametres.tauxCapture + x.clientsPlus);
+        assert.ok(Math.abs(x.fraisBrut - attendu) < 1e-9, `${c} : ${x.fraisBrut} vs ${attendu}`);
+        assert.ok(Math.abs(x.passagesFactures - (x.passagesReels * 0.1 + x.clientsPlus)) < 1e-9);
+    }
 });
 
 test("Catégorie verte : jamais de frais (brut = 0, montant affiché = 0)", () => {
     const r = casReference();
     assert.strictEqual(r.parCategorie.verte.fraisBrut, 0);
     assert.strictEqual(r.parCategorie.verte.frais, 0);
-    // Le brut ne porte plus que sur les foyers éligibles :
-    // 0,50 € × (292,5 passages éligibles + ~134 clients+) ≈ 213 € (et non 500 €)
-    assert.ok(Math.abs(r.fraisTotalBrut - 213.23) < 0.5, `brut ${r.fraisTotalBrut}`);
+    assert.strictEqual(r.parCategorie.verte.passagesFactures, 0);
+});
+
+test("Catégorie à 0 % de réduction : aucun passage facturé (pas de remise, pas de frais)", () => {
+    const profil = maître.profilsClientele.find((p) => p.id === "unPeuAisee");
+    const type = { ...maître.typesCommerce.commerceBouche, idMatrice: "commerceBouche" };
+    const r = simulerMois({
+        partsPop: cpBase["78700"].parts,
+        revenus: maître.revenusCategories,
+        type,
+        profil,
+        facteurAttractivite: 8,
+        marge: 0.30,
+        passages: 1000,
+        panier: 30,
+        reductions: { rouge: 0.10, orange: 0.10, jaune: 0 },
+        parametres: maître.parametres,
+        matrice: maître.matriceUplift,
+    });
+    assert.strictEqual(r.parCategorie.jaune.fraisBrut, 0);
+    assert.strictEqual(r.parCategorie.jaune.passagesFactures, 0);
+    assert.ok(r.parCategorie.rouge.fraisBrut > 0 && r.parCategorie.orange.fraisBrut > 0);
+});
+
+// Commerce au-dessus du plafond : 5 000 passages, réductions 20 % partout
+function casGrosVolume() {
+    const profil = maître.profilsClientele.find((p) => p.id === "unPeuAisee");
+    const type = { ...maître.typesCommerce.commerceBouche, idMatrice: "commerceBouche" };
+    return simulerMois({
+        partsPop: cpBase["78700"].parts,
+        revenus: maître.revenusCategories,
+        type,
+        profil,
+        facteurAttractivite: 8,
+        marge: 0.30,
+        passages: 5000,
+        panier: 30,
+        reductions: { rouge: 0.20, orange: 0.20, jaune: 0.20 },
+        parametres: maître.parametres,
+        matrice: maître.matriceUplift,
+    });
+}
+
+test("Gros volume : frais bruts > 100 € (≈ 696,68 €), facturés 100 € (plafond)", () => {
+    const r = casGrosVolume();
+    assert.ok(Math.abs(r.fraisTotalBrut - 696.68) < 0.01, `brut ${r.fraisTotalBrut}`);
+    assert.strictEqual(r.fraisTotal, 100);
+    assert.strictEqual(r.fraisCapes, true);
 });
 
 test("Cap atteint : le plafond de 100 € est ventilé au pro-rata entre rouge/orange/jaune", () => {
-    const r = casReference();
+    const r = casGrosVolume();
     assert.strictEqual(r.fraisCapes, true);
     const somme = CATEGORIES.reduce((acc, c) => acc + r.parCategorie[c].frais, 0);
     assert.ok(Math.abs(somme - 100) < 1e-9, `Σ frais ${somme}`);
@@ -270,9 +353,9 @@ test("Cap atteint : le plafond de 100 € est ventilé au pro-rata entre rouge/o
     }
 });
 
-test("Impact net ≈ 333,78 €/mois (±1 €)", () => {
+test("Impact net ≈ 343,47 €/mois (±1 €)", () => {
     const r = casReference();
-    assert.ok(Math.abs(r.impactNet - 333.78) < 1.0, `impact ${r.impactNet}`);
+    assert.ok(Math.abs(r.impactNet - 343.47) < 1.0, `impact ${r.impactNet}`);
 });
 
 test("Cohérence : marges sup − pertes − frais = impact net (exact)", () => {
@@ -287,9 +370,9 @@ test("CA mensuel = 30 000 €, marge mensuelle = 9 000 €", () => {
     assert.strictEqual(r.margeMensuelle, 9000);
 });
 
-test("Impact relatif ≈ +3,7 % de la marge mensuelle", () => {
+test("Impact relatif ≈ +3,8 % de la marge mensuelle", () => {
     const r = casReference();
-    assert.ok(Math.abs(r.impactRelatif - 0.037) < 0.001, `relatif ${r.impactRelatif}`);
+    assert.ok(Math.abs(r.impactRelatif - 0.038) < 0.001, `relatif ${r.impactRelatif}`);
 });
 
 test("Passages réels : rouge 76,5 / orange 99 / jaune 117 / verte 707,5", () => {
@@ -323,7 +406,7 @@ test("Catégorie verte : pas de réduction, pas de perte, pas de marge sup", () 
 // ---------------------------------------------------------------
 console.log("Cas limites");
 // ---------------------------------------------------------------
-test("Réductions 0 % partout : impact = −frais (négatif ou nul)", () => {
+test("Réductions 0 % partout : aucun frais, impact nul", () => {
     const profil = maître.profilsClientele.find((p) => p.id === "unPeuAisee");
     const type = { ...maître.typesCommerce.commerceBouche, idMatrice: "commerceBouche" };
     const r = simulerMois({
@@ -339,13 +422,15 @@ test("Réductions 0 % partout : impact = −frais (négatif ou nul)", () => {
         parametres: maître.parametres,
         matrice: maître.matriceUplift,
     });
-    // Pas de clients+, pas de perte, pas de marge sup ; seuls les frais sur passages existants
+    // Pas de clients+, pas de perte, pas de marge sup ; et aucune remise
+    // appliquée, donc aucun passage facturé (modèle 3 % du panier).
     assert.strictEqual(r.totalMargesSup, 0);
     assert.strictEqual(r.totalPertes, 0);
     assert.strictEqual(r.totalClientsPlus, 0);
-    assert.ok(r.impactNet < 0, `impact ${r.impactNet} doit être négatif (frais seuls)`);
-    assert.strictEqual(r.parCategorie.verte.fraisBrut, 0); // la verte n'est jamais facturée
-    assert.strictEqual(r.fraisTotal, 100); // brut 146,25 € (passages éligibles seuls) > cap
+    assert.strictEqual(r.fraisTotalBrut, 0);
+    assert.strictEqual(r.fraisTotal, 0);
+    assert.strictEqual(r.fraisCapes, false);
+    assert.strictEqual(r.impactNet, 0);
 });
 
 test("Marge nulle : impactRelatif = null (garde-fou)", () => {
@@ -392,8 +477,11 @@ test("Frais sous le cap pour un petit commerce", () => {
         parametres: maître.parametres,
         matrice: maître.matriceUplift,
     });
-    // ~44 passages éligibles + clients+ × 0,50 € ≈ 22 € < 100 € (la verte n'est pas facturée)
-    assert.ok(r.fraisTotal < 100, `frais ${r.fraisTotal}`);
+    // Seule la rouge a une remise : 3 % × 13,36 € × (15,3 × 10 % + 0,44 clients+)
+    // = 0,40 € × 1,97 ≈ 0,79 € < 100 € (orange/jaune à 0 % et verte non facturées)
+    assert.ok(Math.abs(r.fraisTotal - 0.79) < 0.01, `frais ${r.fraisTotal}`);
+    assert.strictEqual(r.parCategorie.orange.fraisBrut, 0);
+    assert.strictEqual(r.parCategorie.jaune.fraisBrut, 0);
     assert.strictEqual(r.fraisCapes, false);
     assert.ok(Math.abs(r.fraisTotal - r.fraisTotalBrut) < 1e-9);
     // Sous le cap : le montant affiché par catégorie = le brut ; la verte = 0 €

@@ -13,8 +13,9 @@
    - « Comment ça marche ? » (3 maquettes d'appli), « Engagement »,
      « Tarification ».
    Textes marketing EN DUR dans index.html (éditables directement, avec
-   balisage) ; seules les valeurs chiffrées de la tarification (frais par
-   passage, cap mensuel) sont injectées depuis parametres.* du JSON.
+   balisage) ; seules les valeurs chiffrées de la tarification (taux des
+   frais en % du panier avant remise, cap mensuel) sont injectées depuis
+   parametres.* du JSON.
    En mode non expert, une super-catégorie « Foyers éligibles » (60 %
    de niveaux de vie les plus bas) pilote les réductions rouge/orange/
    jaune à la même valeur. En mode expert, les trois catégories sont
@@ -97,7 +98,6 @@
         tooltip: $("tooltip"),
         sourceSondage: $("source-sondage"),
         // Seules valeurs injectées depuis le JSON maître (textes marketing en dur dans le HTML)
-        tarFraisParPassage: $("tar-frais-par-passage"),
         tarCapMensuel: $("tar-cap-mensuel"),
     };
 
@@ -475,12 +475,15 @@
     }
 
     // ---------- Valeurs de la tarification ----------
-    // Les textes marketing sont en dur dans index.html ; seuls le tarif par
-    // passage et le cap mensuel proviennent de parametres.* du JSON maître
-    // (les <span> du HTML servent de repli si le JSON ne charge pas).
+    // Les textes marketing sont en dur dans index.html ; seuls le taux des
+    // frais (% du panier avant remise) et le cap mensuel proviennent de
+    // parametres.* du JSON maître (les <span> du HTML servent de repli si le
+    // JSON ne charge pas).
     function appliquerValeursTarification() {
         const p = maître.parametres;
-        if (els.tarFraisParPassage) els.tarFraisParPassage.textContent = formaterEuros(p.fraisServiceParPassage, 2);
+        document.querySelectorAll(".tar-taux-frais").forEach((el) => {
+            el.textContent = formaterPourcent(p.tauxFraisService, 0);
+        });
         if (els.tarCapMensuel) els.tarCapMensuel.textContent = formaterEuros(p.capFraisServiceMensuel);
     }
 
@@ -883,6 +886,10 @@
             // Texte maintenu dans le JSON maître (textes.suggestionMargeFaible)
             texte = maître.textes.suggestionMargeFaible
                 || "Avec une marge inférieure à 15 %, les réductions equiprix sont rarement gagnantes : vérifiez votre marge réelle.";
+        } else if (CATEGORIES_REDUITES.every((c) => !(etat.reductions[c] > 0))) {
+            // Aucune remise : aucun frais (3 % du panier facturés seulement sur
+            // les passages avec remise), mais aucune marge supplémentaire non plus.
+            texte = "Aucune réduction appliquée : aucun frais de service, mais aucune marge supplémentaire. Envisagez une réduction pour les foyers éligibles.";
         } else if (resultat.impactNet < 0) {
             const cat = CATEGORIES_REDUITES.reduce((max, c) =>
                 etat.reductions[c] > etat.reductions[max] ? c : max, "rouge");
@@ -904,7 +911,7 @@
                     texte = maître.textes.suggestionResultatNegatif || "";
                 }
             } else {
-                texte = "Aucune réduction appliquée : equiprix vous coûte les frais de service sans générer de marge supplémentaire. Envisagez une réduction pour les foyers éligibles.";
+                texte = maître.textes.suggestionResultatNegatif || "";
             }
         }
         els.suggestion.textContent = texte;
@@ -935,7 +942,13 @@
             }
         } else if (kind === "frais") {
             const p = maître.parametres;
-            texte = `Frais = ${formaterEuros(p.fraisServiceParPassage, 2)} × (passages réels + clients en plus), uniquement sur les foyers éligibles (rouge, orange, jaune) : la catégorie verte n'est jamais facturée. Plafonnés à ${formaterEuros(p.capFraisServiceMensuel)} par mois.`;
+            texte = `Frais = ${formaterPourcent(p.tauxFraisService, 0)} du panier avant remise, pour chaque passage d'un foyer éligible avec remise (rouge, orange, jaune) : passages réels × taux de capture (${formaterPourcent(p.tauxCapture, 0)}) + clients en plus. La catégorie verte n'est jamais facturée, ni une catégorie à 0 % de réduction. Plafonnés à ${formaterEuros(p.capFraisServiceMensuel)} par mois.`;
+            if (etat.expert) {
+                texte += " Détail : " + CATEGORIES_REDUITES.map((c) => {
+                    const r = resultat.parCategorie[c];
+                    return `${c} : ${formaterPourcent(p.tauxFraisService, 0)} × ${formaterEuros(r.panier, 2)} × ${formaterNombre(r.passagesFactures)} passages = ${formaterEuros(r.fraisBrut, 2)}`;
+                }).join(" ; ") + ".";
+            }
             texte += ` Total avant cap : ${formaterEuros(resultat.fraisTotalBrut, 2)}.`;
             if (resultat.fraisCapes) {
                 texte += ` Plafond atteint : il est ventilé au pro-rata entre rouge, orange et jaune dans le détail par catégorie.`;

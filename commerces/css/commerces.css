@@ -1076,7 +1076,7 @@ button.btn-secondaire {
     margin-bottom: 32px;
 }
 
-/* Grille : gros KPI « 0,50 € » à gauche sur desktop, en premier sur mobile */
+/* Grille : gros KPI « 3 % » à gauche sur desktop, en premier sur mobile */
 .tar-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1120,6 +1120,24 @@ button.btn-secondaire {
     color: var(--dark-gray);
     line-height: 1.6;
     margin-bottom: 14px;
+}
+
+/* Lien discret vers les CGU commerçants, sous le bloc Tarification */
+.tar-cgu {
+    max-width: 900px;
+    margin: 16px auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.tar-cgu a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.tar-cgu a:hover {
+    color: var(--primary-color);
 }
 
 /* Bloc marketing « equiprix gère le marketing pour vous » - dans #engagement (fond blanc) */
