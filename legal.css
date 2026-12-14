@@ -1,8 +1,8 @@
 /* ============================================================
-   legal.css - Mise en forme des textes longs des pages légales
-   (/cgu/, /confidentialite/, /supprimer-mon-compte/, /mentions-legales/).
-   Chargé APRÈS style.css, uniquement par ces 4 pages : n'affecte pas
-   l'apparence des autres pages du site.
+   legal.css - Mise en forme de la page /mentions-legales/ : onglets
+   (mentions légales, CGU, confidentialité, suppression de compte) et
+   textes longs. Chargé APRÈS style.css, uniquement par cette page :
+   n'affecte pas l'apparence des autres pages du site.
    ============================================================ */
 
 .legal {
@@ -117,13 +117,60 @@
     margin-bottom: 4px;
 }
 
-/* Emplacements à compléter (mentions légales) : très visibles */
-.a-completer {
-    background-color: #FFE600;
-    color: #000;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 3px;
+/* Onglets : ouverts par le # de l'adresse (#cgu, #confidentialite...) */
+.legal-onglets {
+    scroll-margin-top: 96px; /* la barre de navigation est collante (sticky) */
+    margin-bottom: 32px;
+}
+
+.legal-onglets ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #E3E8EF;
+}
+
+.legal-onglets li {
+    margin: 0;
+}
+
+.legal .legal-onglet {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #D5DEEA;
+    border-radius: 999px;
+    color: var(--primary-color);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.legal .legal-onglet:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.legal .legal-onglet.actif {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Sans JavaScript : tous les textes s'affichent à la suite, séparés */
+html:not(.onglets-actifs) .legal-panneau + .legal-panneau {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 2px solid #E3E8EF;
+}
+
+.legal-panneau {
+    scroll-margin-top: 96px;
 }
 
 @media (max-width: 600px) {
@@ -150,5 +197,10 @@
 
     .legal h3 {
         font-size: 1.05rem;
+    }
+
+    .legal .legal-onglet {
+        padding: 5px 12px;
+        font-size: 0.88rem;
     }
 }
