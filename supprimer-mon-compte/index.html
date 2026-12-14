@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comment supprimer votre compte equiprix, depuis l'application ou par e-mail, et ce qui est supprimé ou conservé.">
+    <meta property="og:image" content="https://equiprix.fr/images/OG_equiprix_adapter_les_tarifs_pour_les_commerces.jpg" />
+    <title>Supprimer mon compte - equiprix</title>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9e775384-e8e4-40e0-8134-9203e52e551f"></script>
+    <link rel="shortcut icon" type="image/png" href="/images/favico-equiprix-32px.png" />
+
+    <!-- Google Fonts: Inter (cohérence avec le site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS : style global du site + mise en forme des textes légaux -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+    <!-- Barre de navigation (cohérente avec le site) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <img src="/images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+            </a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/particuliers/">Particuliers</a>
+                <a href="/commerces/">Commerces</a>
+                <a href="/#collectivites">Collectivités</a>
+            </div>
+            <button class="hamburger" aria-label="Menu">☰</button>
+        </div>
+        <div class="nav-sidebar">
+            <a href="/">Accueil</a>
+            <a href="/particuliers/">Particuliers</a>
+            <a href="/commerces/">Commerces</a>
+            <a href="/#collectivites">Collectivités</a>
+        </div>
+    </nav>
+
+    <main class="legal">
+        <div class="legal-container">
+            <h1>Supprimer votre compte Equiprix</h1>
+
+            <h2>Depuis l'application (le plus rapide)</h2>
+            <ol>
+                <li>Ouvrez Equiprix et allez dans « Mon compte » (icône de profil en haut à droite, ou onglet Compte).</li>
+                <li>Confirmez avec votre mot de passe et tapez SUPPRIMER.</li>
+            </ol>
+            <p>La suppression est immédiate.</p>
+
+            <h2>Sans l'application</h2>
+            <p>Écrivez à <a href="mailto:contact@equiprix.fr">contact@equiprix.fr</a> depuis l'adresse ou en indiquant le numéro de téléphone lié à votre compte, avec l'objet « Suppression de compte ». Nous pourrons vous demander de confirmer votre identité (par exemple par un code SMS). Nous supprimons le compte sous un mois au plus tard, et vous le confirmons.</p>
+
+            <h2>Ce qui est supprimé</h2>
+            <ul>
+                <li><strong>Membres</strong> : votre compte, votre numéro, vos nom et prénom, votre adresse, votre photo, vos justificatifs, votre revenu fiscal de référence et la composition de votre foyer.</li>
+                <li><strong>Commerçants</strong> : votre compte, votre e-mail, vos nom et prénom, votre mobile de contact.</li>
+            </ul>
+
+            <h2>Ce qui est conservé</h2>
+            <ul>
+                <li><strong>Membres</strong> : l'historique de vos passages en caisse (commerce, jour, montants, remise), rattaché à un pseudonyme et non plus à votre identité. Au bout de 3 ans, même ce pseudonyme est retiré : les lignes deviennent anonymes. Le journal des décisions sur votre certification est conservé au plus 3 ans sous pseudonyme, sans votre revenu fiscal ni la composition de votre foyer, puis supprimé.</li>
+                <li><strong>Commerçants</strong> : la fiche du commerce (nom, SIRET, adresse, remises), marquée « fermé », et ses passages, à des fins d'analyse.</li>
+            </ul>
+
+            <p>Pour toute question : <a href="mailto:contact@equiprix.fr">contact@equiprix.fr</a>.</p>
+        </div>
+    </main>
+
+    <!-- Footer (cohérent avec le site) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="/images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:contact@equiprix.fr" class="footer-link">Nous contacter</a>
+                </div>
+                <ul class="footer-legal" aria-label="Informations légales">
+                    <li><a href="/cgu/">CGU</a></li>
+                    <li><a href="/confidentialite/">Confidentialité</a></li>
+                    <li><a href="/supprimer-mon-compte/">Supprimer mon compte</a></li>
+                    <li><a href="/mentions-legales/">Mentions légales</a></li>
+                </ul>
+                <p class="copyright">&reg; 2026 equiprix</p>
+                <p class="footer-mentions">Illustrations libres de droit glanées sur flaticon.com - Merci à bqlqn, smashicons, Magnific &amp; monkik !</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector(".hamburger").addEventListener("click", function() {
+            document.querySelector(".nav-sidebar").classList.toggle("open");
+        });
+        document.querySelectorAll(".nav-sidebar a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                document.querySelector(".nav-sidebar").classList.remove("open");
+            });
+        });
+    </script>
+</body>
+</html>

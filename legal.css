@@ -1,0 +1,154 @@
+/* ============================================================
+   legal.css - Mise en forme des textes longs des pages légales
+   (/cgu/, /confidentialite/, /supprimer-mon-compte/, /mentions-legales/).
+   Chargé APRÈS style.css, uniquement par ces 4 pages : n'affecte pas
+   l'apparence des autres pages du site.
+   ============================================================ */
+
+.legal {
+    padding: 48px 0 72px;
+    background-color: var(--white);
+}
+
+/* Largeur de lecture ~70 caractères (+ marges latérales) */
+.legal-container {
+    max-width: calc(70ch + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+/* Titres */
+.legal h1 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.legal h2 {
+    color: var(--primary-color);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 40px 0 12px;
+}
+
+.legal h3 {
+    color: var(--dark-gray);
+    font-size: 1.1rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin: 28px 0 8px;
+}
+
+/* Page CGU : les titres des deux parties sont des h2 mis en avant */
+.legal-partie {
+    scroll-margin-top: 96px; /* la barre de navigation est collante (sticky) */
+}
+
+.legal-partie + .legal-partie {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid #E3E8EF;
+}
+
+.legal-partie > h2:first-child {
+    font-size: 1.6rem;
+    margin-top: 0;
+}
+
+/* Paragraphes et listes */
+.legal p {
+    margin: 0 0 14px;
+}
+
+.legal ul,
+.legal ol {
+    margin: 0 0 16px;
+    padding-left: 1.4em;
+}
+
+.legal li {
+    margin-bottom: 8px;
+}
+
+.legal li > ul {
+    margin: 8px 0 0;
+}
+
+.legal a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.legal a:hover {
+    color: var(--secondary-color);
+}
+
+/* Date de mise à jour, sous le titre */
+.legal-maj {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Sommaire en tête de la page CGU */
+.legal-sommaire {
+    background-color: var(--bg-why, #F0F7FF);
+    border-radius: var(--border-radius);
+    padding: 16px 20px;
+    margin: 24px 0 40px;
+}
+
+.legal-sommaire-titre {
+    font-weight: 700;
+    margin-bottom: 6px !important;
+}
+
+.legal-sommaire ul {
+    margin: 0;
+}
+
+.legal-sommaire li {
+    margin-bottom: 4px;
+}
+
+/* Emplacements à compléter (mentions légales) : très visibles */
+.a-completer {
+    background-color: #FFE600;
+    color: #000;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+    .legal {
+        padding: 32px 0 56px;
+    }
+
+    .legal-container {
+        padding: 0 20px;
+    }
+
+    .legal h1 {
+        font-size: 1.6rem;
+    }
+
+    .legal h2 {
+        font-size: 1.2rem;
+        margin-top: 32px;
+    }
+
+    .legal-partie > h2:first-child {
+        font-size: 1.35rem;
+    }
+
+    .legal h3 {
+        font-size: 1.05rem;
+    }
+}

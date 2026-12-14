@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mentions légales du site equiprix.fr et de l'application equiprix : éditeur, hébergement, propriété intellectuelle.">
+    <meta name="robots" content="noindex">
+    <meta property="og:image" content="https://equiprix.fr/images/OG_equiprix_adapter_les_tarifs_pour_les_commerces.jpg" />
+    <title>Mentions légales - equiprix</title>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9e775384-e8e4-40e0-8134-9203e52e551f"></script>
+    <link rel="shortcut icon" type="image/png" href="/images/favico-equiprix-32px.png" />
+
+    <!-- Google Fonts: Inter (cohérence avec le site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS : style global du site + mise en forme des textes légaux -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+    <!-- Barre de navigation (cohérente avec le site) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <img src="/images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+            </a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/particuliers/">Particuliers</a>
+                <a href="/commerces/">Commerces</a>
+                <a href="/#collectivites">Collectivités</a>
+            </div>
+            <button class="hamburger" aria-label="Menu">☰</button>
+        </div>
+        <div class="nav-sidebar">
+            <a href="/">Accueil</a>
+            <a href="/particuliers/">Particuliers</a>
+            <a href="/commerces/">Commerces</a>
+            <a href="/#collectivites">Collectivités</a>
+        </div>
+    </nav>
+
+    <main class="legal">
+        <div class="legal-container">
+            <h1>Mentions légales</h1>
+
+            <h2>Éditeur</h2>
+            <p>Le site <a href="/">equiprix.fr</a> et l'application Equiprix sont édités par Maxime Manote, personne physique.</p>
+            <ul>
+                <li>Adresse : <!-- MAXIME : compléter ici --><span class="a-completer">[ADRESSE À COMPLÉTER]</span></li>
+                <li>Téléphone : <!-- MAXIME : compléter ici --><span class="a-completer">[TÉLÉPHONE À COMPLÉTER]</span></li>
+                <li>E-mail : <a href="mailto:contact@equiprix.fr">contact@equiprix.fr</a></li>
+                <li>Directeur de la publication : Maxime Manote</li>
+            </ul>
+
+            <h2>Hébergement</h2>
+            <ul>
+                <li><strong>Site <a href="/">equiprix.fr</a> et back-office</strong> : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France — <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer">ovhcloud.com</a>.</li>
+                <li><strong>Données de l'application</strong> : Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513 ; serveurs situés dans la région de Paris (France).</li>
+            </ul>
+
+            <h2>Données personnelles</h2>
+            <p>Voir la politique de confidentialité : <a href="/confidentialite/">equiprix.fr/confidentialite</a>.</p>
+
+            <h2>Conditions d'utilisation</h2>
+            <p>Voir les conditions générales d'utilisation : <a href="/cgu/">equiprix.fr/cgu</a>.</p>
+
+            <h2>Propriété intellectuelle</h2>
+            <p>Le nom Equiprix, le logo, les textes et les visuels du site et de l'application sont la propriété de leur éditeur, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+        </div>
+    </main>
+
+    <!-- Footer (cohérent avec le site) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="/images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:contact@equiprix.fr" class="footer-link">Nous contacter</a>
+                </div>
+                <ul class="footer-legal" aria-label="Informations légales">
+                    <li><a href="/cgu/">CGU</a></li>
+                    <li><a href="/confidentialite/">Confidentialité</a></li>
+                    <li><a href="/supprimer-mon-compte/">Supprimer mon compte</a></li>
+                    <li><a href="/mentions-legales/">Mentions légales</a></li>
+                </ul>
+                <p class="copyright">&reg; 2026 equiprix</p>
+                <p class="footer-mentions">Illustrations libres de droit glanées sur flaticon.com - Merci à bqlqn, smashicons, Magnific &amp; monkik !</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector(".hamburger").addEventListener("click", function() {
+            document.querySelector(".nav-sidebar").classList.toggle("open");
+        });
+        document.querySelectorAll(".nav-sidebar a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                document.querySelector(".nav-sidebar").classList.remove("open");
+            });
+        });
+    </script>
+</body>
+</html>
