@@ -4,7 +4,7 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Anciennes adresses des pages légales -> onglets de /mentions-legales/
 # (le # de l'adresse, ex. /cgu/#commercants, est conservé par le navigateur).
-# 302 (temporaire) pendant les tests ; passer en R=301 une fois validé en prod.
-RewriteRule ^cgu/?$ /mentions-legales/?p=cgu [R=302,L]
-RewriteRule ^confidentialite/?$ /mentions-legales/?p=confidentialite [R=302,L]
-RewriteRule ^supprimer-mon-compte/?$ /mentions-legales/?p=supprimer-mon-compte [R=302,L]
+# Redirections définitives (301), validées en prod.
+RewriteRule ^cgu/?$ /mentions-legales/?p=cgu [R=301,L]
+RewriteRule ^confidentialite/?$ /mentions-legales/?p=confidentialite [R=301,L]
+RewriteRule ^supprimer-mon-compte/?$ /mentions-legales/?p=supprimer-mon-compte [R=301,L]
