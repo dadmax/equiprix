@@ -13,9 +13,8 @@
    - « Comment ça marche ? » (3 maquettes d'appli), « Engagement »,
      « Tarification ».
    Textes marketing EN DUR dans index.html (éditables directement, avec
-   balisage) ; seules les valeurs chiffrées de la tarification (taux des
-   frais en % du panier avant remise, cap mensuel) sont injectées depuis
-   parametres.* du JSON.
+   balisage) ; seul le taux des frais de la tarification est injecté
+   depuis parametres.* du JSON.
    En mode non expert, une super-catégorie « Foyers éligibles » (60 %
    de niveaux de vie les plus bas) pilote les réductions rouge/orange/
    jaune à la même valeur. En mode expert, les trois catégories sont
@@ -97,8 +96,6 @@
         sauvegardeOk: $("sauvegarde-ok"),
         tooltip: $("tooltip"),
         sourceSondage: $("source-sondage"),
-        // Seules valeurs injectées depuis le JSON maître (textes marketing en dur dans le HTML)
-        tarCapMensuel: $("tar-cap-mensuel"),
     };
 
     // ---------- Initialisation ----------
@@ -475,16 +472,15 @@
     }
 
     // ---------- Valeurs de la tarification ----------
-    // Les textes marketing sont en dur dans index.html ; seuls le taux des
-    // frais (% du panier avant remise) et le cap mensuel proviennent de
-    // parametres.* du JSON maître (les <span> du HTML servent de repli si le
-    // JSON ne charge pas).
+    // Les textes marketing sont en dur dans index.html ; seul le taux des
+    // frais provient de parametres.* du JSON maître (la valeur du HTML sert
+    // de repli si le JSON ne charge pas). Le plafond mensuel n'est
+    // volontairement pas affiché dans la section Tarification.
     function appliquerValeursTarification() {
         const p = maître.parametres;
         document.querySelectorAll(".tar-taux-frais").forEach((el) => {
             el.textContent = formaterPourcent(p.tauxFraisService, 0);
         });
-        if (els.tarCapMensuel) els.tarCapMensuel.textContent = formaterEuros(p.capFraisServiceMensuel);
     }
 
     // ---------- Événements ----------

@@ -479,75 +479,57 @@ body {
     filter: brightness(0) invert(1);
 }
 
-.footer-link {
-    color: var(--white);
-    text-decoration: none;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.footer-link:hover {
-    color: var(--secondary-color);
-}
-
-/* Liens principaux du footer, aérés sur une même ligne */
-.footer-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 40px;
-    margin-bottom: 24px;
-}
-
-.copyright {
-    margin-top: 0px;
-    margin-bottom: 12px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.9rem;
-}
-
-/* Liens légaux : ligne à part sous « Nous contacter », plus petite et discrète.
-   Le séparateur « · » suit chaque lien sauf le dernier : au retour à la ligne
-   sur mobile, il reste en fin de ligne et aucune ligne ne commence par un point. */
-.footer-legal {
+/* Liens du pied de page : « Nous contacter » et « Mentions légales », même
+   taille, sur une ligne en ordinateur (séparés par « · »), l'un sous
+   l'autre sur mobile. */
+.footer-liens {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 0;
-    margin: -12px auto 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 20px;
     padding: 0;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     line-height: 1.4;
 }
 
-.footer-legal li:not(:last-child)::after {
-    content: "·";
-    padding: 0 8px;
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.footer-legal a {
-    color: rgba(255, 255, 255, 0.7);
+.footer-liens a {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
     transition: var(--transition);
 }
 
-.footer-legal a:hover {
+.footer-liens a:hover {
     color: var(--secondary-color);
-    text-decoration: underline;
 }
 
-/* Mentions secondaires : discrètes, pas des infos essentielles */
-.footer-mentions {
-    margin: 2px 0;
-    color: rgba(255, 255, 255, 0.45);
-    font-size: 0.75rem;
-    line-height: 1.4;
-    max-width: 640px;
-    margin-left: auto;
-    margin-right: auto;
+@media (min-width: 600px) {
+    .footer-liens {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .footer-liens li:not(:last-child)::after {
+        content: "·";
+        padding: 0 12px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+}
+
+/* Copyright + crédit images, sur une même ligne */
+.copyright {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Sur mobile, la ligne se coupe après « · » : chaque partie reste entière */
+.copyright span {
+    display: inline-block;
 }
 
 /* ============================================

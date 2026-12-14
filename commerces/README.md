@@ -22,9 +22,9 @@ masqué sur desktop) :
 2. « Vérifiez les réductions en caisse » (QR + catégorie/revenu certifié),
 3. « Vous validez, equiprix s'occupe du reste ») → « Engagement » (stat 90 % + **bloc marketing « equiprix gère le
 marketing pour vous »** ; le badge « Commerce engagé » a été retiré de la page) → « Tarification » (sous-titre « Aligné avec vos intérêts, aligné avec
-l'intérêt général », gros KPI 3 % du panier avant remise à gauche sur desktop / en premier
-sur mobile, commission conditionnelle, plafond 100 €/mois précisé « pensé pour
-les petits commerces » ; valeurs lues dans `parametres`).
+l'intérêt général », gros KPI « 3 % du CA généré » à gauche sur desktop / en premier
+sur mobile, commission conditionnelle, plafond mensuel évoqué sans montant
+(« en fonction de la taille du commerce ») ; taux lu dans `parametres`).
 Textes marketing **en dur dans `index.html`** ; vraies maquettes d'appli dans
 `commerces/images/` (`app-commercant-1..3.jpg`). Le footer de la page ne reprend
 pas la mention « en cours de constitution… non lucratif » (ligne retirée).
@@ -156,9 +156,9 @@ affichées quand le solde net est négatif).
 engagement, tarification) : en dur dans `index.html`** - éditables directement,
 avec balisage HTML possible. Seules les **valeurs chiffrées** de la
 tarification sont injectées depuis le JSON maître : `parametres.tauxFraisService`
-et `parametres.capFraisServiceMensuel` remplissent les éléments
-`.tar-taux-frais` (KPI `#tar-taux-frais` et texte `#tar-commission`) et `#tar-cap-mensuel` (les valeurs présentes dans le
-HTML servent de repli si le JSON ne charge pas).
+remplit le KPI `#tar-taux-frais` (le plafond `capFraisServiceMensuel` reste
+utilisé par le simulateur mais n'est pas affiché dans la section Tarification) ;
+la valeur présente dans le HTML sert de repli si le JSON ne charge pas.
 
 ## Scénarios (use cases)
 

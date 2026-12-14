@@ -360,19 +360,17 @@ async function main() {
         && d.getElementById("tarification").contains(kpi.closest(".tar-grid"))
         && kpi.textContent.replace(/\s/g, "") === "3%"
         && !d.getElementById("tarification").textContent.includes("0,50")
-        && d.getElementById("tar-frais-legende").textContent.includes("frais de service")
-        && d.getElementById("tar-frais-legende").textContent.includes("du panier avant remise")
-        && d.getElementById("tar-frais-legende").textContent.includes("avec remise")
-        && d.getElementById("tar-frais-legende").textContent.includes("éligible")
-        && !d.getElementById("tar-frais-legende").textContent.includes("client existant")
-        && !d.getElementById("tar-frais-legende").textContent.includes("client attiré"),
+        && d.getElementById("tar-frais-legende").textContent.trim() === "du CA généré",
         kpi.closest(".tar-kpi") ? kpi.closest(".tar-kpi").textContent : "KPI absent");
     const fraisTxt = d.getElementById("tar-frais").textContent;
-    verifier("Tarification : commission conditionnelle + plafond 100 € pensé pour les petits commerces (valeurs injectées)",
-        d.getElementById("tar-commission").textContent.includes("du panier avant remise")
-        && d.getElementById("tar-commission").textContent.replace(/\s/g, "").includes("3%")
-        && fraisTxt.includes("capés") && fraisTxt.includes("petits commerces") && fraisTxt.includes("verte")
-        && d.getElementById("tar-cap-mensuel").textContent.includes("100"), fraisTxt);
+    const tarTexte = d.getElementById("tarification").textContent;
+    verifier("Tarification : commission conditionnelle, plafond mensuel évoqué sans montant, non éligibles non facturés",
+        d.getElementById("tar-commission").textContent.includes("remise equiprix")
+        && !d.getElementById("tar-commission").textContent.includes("panier avant remise")
+        && !fraisTxt.includes("Lors des premiers mois")
+        && fraisTxt.includes("plafond mensuel est appliqué en fonction de la taille du commerce")
+        && fraisTxt.includes("Aucun frais n'est facturé sur les foyers non éligibles.")
+        && !/100\s*€/.test(tarTexte) && !d.getElementById("tar-cap-mensuel"), fraisTxt);
     const jsonMaitre = JSON.parse(fs.readFileSync("commerces/data/commerces.json", "utf-8"));
     verifier("Textes marketing HORS du JSON (heroSousTitre/accroche/commentCaMarche/engagement/tarification absents)",
         !jsonMaitre.textes.heroSousTitre && !jsonMaitre.textes.accroche
