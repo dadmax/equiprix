@@ -89,7 +89,7 @@
     --teal-fonce: #175A68;    /* survols (7,8:1 sur blanc) */
     --navy-fonce: #102F35;    /* texte sur l'orange des paliers (4,7:1) */
     --gris-texte: #51666B;    /* textes secondaires (6,1:1 blanc, 5,6:1 bleu clair) */
-    --bordure-champ: #7E9499; /* contour des champs de saisie (3,2:1 sur blanc) */
+    --bordure-champ: #758C91; /* contours des champs, pastilles (3,5:1 blanc, 3,3:1 bleu clair) */
     --bordure: #DDE4E6;       /* séparateurs décoratifs */
 
     /* --- Couleurs sémantiques hors charte (en attente de l'étape 2 « Couleurs ») --- */
@@ -115,9 +115,11 @@
     --light-gray: var(--bleu-clair);
     --dark-gray: var(--navy);              /* texte courant et titres */
     --white: var(--blanc);
-    --shadow: 0 4px 6px rgba(27, 78, 88, 0.10);
-    --shadow-hover: 0 6px 12px rgba(27, 78, 88, 0.15);
-    --border-radius: 8px;
+    /* Arrondis et ombres communs (cartes, boutons, blocs des simulateurs) */
+    --shadow: 0 1px 3px rgba(27, 78, 88, 0.08), 0 6px 18px rgba(27, 78, 88, 0.08);
+    --shadow-hover: 0 2px 6px rgba(27, 78, 88, 0.10), 0 12px 28px rgba(27, 78, 88, 0.14);
+    --border-radius: 12px;    /* cartes, blocs, boutons */
+    --radius-champ: 8px;      /* champs de saisie */
     --transition: all 0.3s ease;
 
     /* Couleurs de fond pour les sections : blanc / bleu clair en alternance */
@@ -163,6 +165,7 @@ textarea {
 /* Titres et accroches : Nunito ExtraBold (800) ; emphases : 700 */
 h1, h2, h3, h4, h5, h6 {
     font-weight: 800;
+    text-wrap: balance; /* lignes équilibrées : pas de « ? » isolé en fin de titre */
 }
 
 strong,
@@ -323,7 +326,19 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
     color: var(--dark-gray);
     font-size: 2rem;
     font-weight: 800;
+    line-height: 1.25;
     margin-bottom: 24px;
+}
+
+/* Accent décoratif cyan sous les titres de section (jamais du texte) */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: 14px auto 0;
+    border-radius: 2px;
+    background-color: var(--cyan);
 }
 
 .section-slogan {
@@ -402,8 +417,8 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
     left: 0;
     width: 100%;
     height: 100%;
-    /* Modification 1: gradient plus sombre pour meilleure lisibilite */
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+    /* Voile navy (charte) : texte blanc ≥ 5,4:1 même sur un pixel blanc de la photo */
+    background: linear-gradient(to bottom, rgba(27, 78, 88, 0.80), rgba(27, 78, 88, 0.88));
     z-index: 0;
 }
 
@@ -412,20 +427,30 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
     z-index: 1;
     max-width: 900px;
     padding: 0 24px;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 2px 12px rgba(16, 47, 53, 0.45);
 }
 
 .hero h1 {
     font-size: 2.5rem;
     font-weight: 800;
+    line-height: 1.15;
     margin-bottom: 24px;
-    color: var(--primary-color);
+    color: var(--white);
 }
 
 .hero-subtitle {
     font-size: 1.2rem;
     margin-bottom: 32px;
     line-height: 1.6;
+    color: var(--white);
+}
+
+/* Bouton du bandeau : teal plein, liseré blanc pour se détacher du voile navy */
+.hero .btn-primary {
+    border-color: var(--white);
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    text-shadow: none;
 }
 
 /* ============================================
@@ -646,12 +671,12 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
     gap: 6px;
     margin: 0 auto 20px;
     padding: 0;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.4;
 }
 
 .footer-liens a {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--white);
     font-weight: 600;
     text-decoration: none;
     transition: var(--transition);
@@ -680,8 +705,8 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
 /* Copyright + crédit images, sur une même ligne */
 .copyright {
     margin: 0;
-    color: rgba(255, 255, 255, 0.75); /* 6,0:1 sur navy */
-    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75); /* ligne légale discrète, 6,0:1 sur navy */
+    font-size: 0.75rem;
     line-height: 1.5;
 }
 
@@ -693,24 +718,63 @@ h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
 /* ============================================
    BOUTONS
    ============================================ */
-.btn-primary {
+/* Principal : teal plein, texte blanc (5,8:1). Secondaire : contour teal.
+   Même hauteur, mêmes arrondis et ombres. */
+.btn-primary,
+a.btn-secondaire,
+button.btn-secondaire {
     display: inline-block;
-    background-color: var(--primary-color);
-    color: var(--white);
-    border: none;
-    padding: 12px 24px;
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    transition: var(--transition);
-    text-decoration: none;
-    font-weight: 600;
+    font-family: inherit;
+    font-weight: 700;
     font-size: 1rem;
+    line-height: 1.4;
+    padding: 10px 22px;
+    border: 2px solid var(--teal);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--teal);
+    color: var(--white);
 }
 
 .btn-primary:hover {
     background-color: var(--teal-fonce);
+    border-color: var(--teal-fonce);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(31, 111, 128, 0.3);
+    box-shadow: var(--shadow-hover);
+}
+
+.hero .btn-primary:hover {
+    border-color: var(--white);
+}
+
+a.btn-secondaire,
+button.btn-secondaire {
+    background-color: var(--white);
+    color: var(--teal);
+}
+
+.btn-secondaire:hover {
+    background-color: var(--bleu-clair);
+    border-color: var(--teal-fonce);
+    color: var(--teal-fonce);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-primary:focus-visible,
+.btn-secondaire:focus-visible {
+    outline: 3px solid var(--teal-fonce);
+    outline-offset: 3px;
+}
+
+.hero .btn-primary:focus-visible {
+    outline-color: var(--white);
 }
 
 /* ============================================

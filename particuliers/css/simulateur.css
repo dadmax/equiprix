@@ -91,7 +91,7 @@
     color: var(--dark-gray);
     background-color: var(--white);
     border: 1px solid var(--bordure-champ);
-    border-radius: 6px;
+    border-radius: var(--radius-champ);
     padding: 10px 12px;
     transition: var(--transition);
 }
@@ -131,7 +131,7 @@
 .sim-input-revenu {
     text-align: right;
     border-right: none;
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-champ) 0 0 var(--radius-champ);
 }
 
 .sim-input-suffix {
@@ -141,7 +141,7 @@
     background-color: var(--light-gray);
     border: 1px solid var(--bordure-champ);
     border-left: none;
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 var(--radius-champ) var(--radius-champ) 0;
     color: var(--gris-texte);
     font-size: 0.9rem;
     white-space: nowrap;
@@ -183,11 +183,11 @@
 }
 
 .sim-compteur-btn:first-child {
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-champ) 0 0 var(--radius-champ);
 }
 
 .sim-compteur-btn:last-child {
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 var(--radius-champ) var(--radius-champ) 0;
 }
 
 .sim-compteur-btn:hover:not(:disabled) {
@@ -238,7 +238,7 @@
     font-weight: 600;
     padding: 16px;
     background-color: var(--erreur-fond);
-    border-radius: 6px;
+    border-radius: var(--border-radius);
 }
 
 .sim-niveau-vie-valeur {
@@ -263,7 +263,7 @@
 .sim-segmented {
     display: flex;
     border: 1px solid var(--bordure-champ);
-    border-radius: 6px;
+    border-radius: var(--radius-champ);
     overflow: hidden;
     margin-bottom: 16px;
 }
@@ -569,7 +569,7 @@
 
 /* ---------- SECTION 4 : equiprix ajuste les prix ---------- */
 .sim-section-ajustement {
-    background-color: var(--bg-why);
+    background-color: var(--white); /* alternance blanc / bleu clair */
     text-align: left;
 }
 
@@ -589,7 +589,12 @@
     text-align: left;
 }
 
+.sim-ajustement-cols .section-title::after {
+    margin-left: 0; /* accent cyan aligné sur le titre */
+}
+
 .sim-ajustement-cols .section-intro {
+    text-align: left; /* aligné sur le titre */
     margin: 0;
     line-height: 1.7;
 }
@@ -661,7 +666,7 @@
 
 /* ---------- SECTION 5 : Vous pouvez participer ---------- */
 .sim-section-participer {
-    background-color: var(--white);
+    background-color: var(--bleu-clair);
     text-align: center;
 }
 

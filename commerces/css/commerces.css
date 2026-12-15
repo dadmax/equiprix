@@ -147,6 +147,17 @@
     margin-bottom: 16px;
 }
 
+/* Accent décoratif cyan (même principe que .section-title, aligné à gauche) */
+.sim-section-titre::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background-color: var(--cyan);
+}
+
 .sim-section-basse-entete {
     display: flex;
     justify-content: space-between;
@@ -180,6 +191,7 @@
 
 .sim-zone {
     background-color: var(--white);
+    border: 1px solid var(--bordure);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
     padding: 16px 20px;
@@ -211,7 +223,7 @@
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--bordure-champ);
-    border-radius: var(--border-radius);
+    border-radius: var(--radius-champ);
     font-family: inherit;
     font-size: 1rem;
     color: var(--dark-gray);
@@ -257,7 +269,7 @@
     margin: 4px 0 0;
     padding: 0;
     border: 1px solid var(--bordure-champ);
-    border-radius: var(--border-radius);
+    border-radius: var(--radius-champ);
     background: var(--white);
     max-height: 240px;
     overflow-y: auto;
@@ -954,29 +966,11 @@ select:focus-visible {
     flex-wrap: wrap;
 }
 
-a.btn-secondaire,
-button.btn-secondaire {
-    font-family: inherit;
-    display: inline-block;
-    border: 2px solid var(--primary-color);
-    color: var(--primary-color);
-    background: var(--white);
-    padding: 10px 22px;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.btn-secondaire:hover {
-    background-color: var(--primary-color);
-    color: var(--white);
-}
+/* Boutons principal / secondaire : définis dans ../style.css (communs au site) */
 
 /* ---------- Sections de page génériques ---------- */
 .page-section {
-    padding: 56px 0;
+    padding: 64px 0; /* même rythme que les sections de /particuliers/ */
 }
 
 /* ---------- Bloc simulateur ---------- */

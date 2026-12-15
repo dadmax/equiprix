@@ -29,6 +29,17 @@
     margin-bottom: 12px;
 }
 
+/* Accent décoratif cyan sous le titre principal */
+.legal h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background-color: var(--cyan);
+}
+
 .legal h2 {
     color: var(--dark-gray);
     font-size: 1.35rem;
