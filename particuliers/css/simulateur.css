@@ -5,10 +5,10 @@
 
 /* Variables locales au simulateur */
 :root {
-    --sim-cat-rouge: #D32F2F;
-    --sim-cat-orange: #EF6C00;
-    --sim-cat-jaune: #F0B400;  /* or : jaune doré reconnaissable, texte sombre pour le contraste */
-    --sim-cat-vert: #2E7D32;
+    --sim-cat-rouge: var(--palier-rouge);
+    --sim-cat-orange: var(--palier-orange);
+    --sim-cat-jaune: var(--palier-jaune);  /* texte navy dessus pour le contraste */
+    --sim-cat-vert: var(--palier-vert);
 }
 
 /* ---------- CONTENEUR ---------- */
@@ -19,15 +19,15 @@
 }
 
 .sim-hero {
-    background-color: var(--bg-why, #F0F7FF);
+    background-color: var(--bg-why);
     padding: 48px 0 32px;
     text-align: center;
 }
 
 .sim-title {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 16px;
 }
 
@@ -49,16 +49,16 @@
 
 .sim-card {
     background-color: var(--white);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--bordure);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
     padding: 32px 24px;
 }
 
 .sim-card-title {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 24px;
 }
 
@@ -90,7 +90,7 @@
     font-size: 1rem;
     color: var(--dark-gray);
     background-color: var(--white);
-    border: 1px solid #cfd8dc;
+    border: 1px solid var(--bordure-champ);
     border-radius: 6px;
     padding: 10px 12px;
     transition: var(--transition);
@@ -110,7 +110,7 @@
 
 .sim-help {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--gris-texte);
     margin-top: 8px;
     line-height: 1.5;
 }
@@ -139,10 +139,10 @@
     align-items: center;
     padding: 0 12px;
     background-color: var(--light-gray);
-    border: 1px solid #cfd8dc;
+    border: 1px solid var(--bordure-champ);
     border-left: none;
     border-radius: 0 6px 6px 0;
-    color: #666;
+    color: var(--gris-texte);
     font-size: 0.9rem;
     white-space: nowrap;
 }
@@ -177,7 +177,7 @@
     line-height: 1;
     color: var(--primary-color);
     background-color: var(--white);
-    border: 1px solid #cfd8dc;
+    border: 1px solid var(--bordure-champ);
     cursor: pointer;
     transition: var(--transition);
 }
@@ -191,7 +191,7 @@
 }
 
 .sim-compteur-btn:hover:not(:disabled) {
-    background-color: var(--bg-why, #F0F7FF);
+    background-color: var(--bg-why);
 }
 
 .sim-compteur-btn:disabled {
@@ -212,7 +212,7 @@
 
 .sim-uc-line {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--gris-texte);
     margin-top: 8px;
 }
 
@@ -228,22 +228,22 @@
 }
 
 .sim-empty-texte {
-    color: #666;
+    color: var(--gris-texte);
     max-width: 400px;
     margin: 0 auto;
 }
 
 .sim-erreur {
-    color: var(--sim-cat-rouge, #D32F2F);
+    color: var(--erreur);
     font-weight: 600;
     padding: 16px;
-    background-color: #FDECEA;
+    background-color: var(--erreur-fond);
     border-radius: 6px;
 }
 
 .sim-niveau-vie-valeur {
     font-size: 2.4rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--primary-color);
     line-height: 1.2;
     margin-bottom: 8px;
@@ -251,7 +251,7 @@
 
 .sim-niveau-vie-note {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--gris-texte);
     margin-bottom: 32px;
 }
 
@@ -262,7 +262,7 @@
 
 .sim-segmented {
     display: flex;
-    border: 1px solid #cfd8dc;
+    border: 1px solid var(--bordure-champ);
     border-radius: 6px;
     overflow: hidden;
     margin-bottom: 16px;
@@ -282,7 +282,7 @@
 }
 
 .sim-segment + .sim-segment {
-    border-left: 1px solid #cfd8dc;
+    border-left: 1px solid var(--bordure-champ);
 }
 
 .sim-segment[aria-selected="true"] {
@@ -291,7 +291,7 @@
 }
 
 .sim-segment:disabled {
-    color: #999;
+    color: var(--gris-texte);
     background-color: var(--light-gray);
     cursor: not-allowed;
 }
@@ -316,7 +316,7 @@
     height: 260px;
     border-radius: 6px;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--bordure);
 }
 
 /* Bandes de catégories (positionnées en % de hauteur) */
@@ -326,10 +326,10 @@
     right: 0;
 }
 
-.sim-jauge-rouge  { background-color: #F6C6C6; }
-.sim-jauge-orange { background-color: #FBD9B0; }
-.sim-jauge-jaune  { background-color: #FBE9A9; }
-.sim-jauge-verte  { background-color: #C8E6C9; }
+.sim-jauge-rouge  { background-color: var(--palier-rouge-clair); }
+.sim-jauge-orange { background-color: var(--palier-orange-clair); }
+.sim-jauge-jaune  { background-color: var(--palier-jaune-clair); }
+.sim-jauge-verte  { background-color: var(--palier-vert-clair); }
 
 /* Pointillés des déciles, libellés à 10px du bord gauche.
    Pas de z-index ici : il créerait un contexte d'empilement qui empêcherait
@@ -338,7 +338,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    border-top: 2px dashed rgba(0, 0, 0, 0.45);
+    border-top: 2px dashed var(--gris-texte);
     pointer-events: none;
 }
 
@@ -348,8 +348,8 @@
     top: -10px;
     font-size: 0.68rem;
     font-weight: 600;
-    color: rgba(0, 0, 0, 0.75);
-    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--navy);
+    background-color: rgba(255, 255, 255, 0.9); /* blanc translucide */
     padding: 0 4px;
     border-radius: 3px;
     white-space: nowrap;
@@ -359,7 +359,7 @@
 /* Seuils de pauvreté et de richesse : lignes pointillées fines et noires,
    libellés à 15px du bord droit pour laisser voir le triangle du marqueur */
 .sim-jauge-seuil {
-    border-top: 1px dashed #000;
+    border-top: 1px dashed var(--navy);
 }
 
 .sim-jauge-seuil span {
@@ -393,7 +393,7 @@
     gap: 8px 16px;
     margin-top: 10px;
     font-size: 0.78rem;
-    color: #666;
+    color: var(--gris-texte);
 }
 
 .sim-legende::before {
@@ -406,10 +406,10 @@
     vertical-align: baseline;
 }
 
-.sim-legende-rouge::before  { background-color: #F6C6C6; }
-.sim-legende-orange::before { background-color: #FBD9B0; }
-.sim-legende-jaune::before  { background-color: #FBE9A9; }
-.sim-legende-verte::before  { background-color: #C8E6C9; }
+.sim-legende-rouge::before  { background-color: var(--palier-rouge-clair); }
+.sim-legende-orange::before { background-color: var(--palier-orange-clair); }
+.sim-legende-jaune::before  { background-color: var(--palier-jaune-clair); }
+.sim-legende-verte::before  { background-color: var(--palier-vert-clair); }
 
 /* ---------- BADGE CATÉGORIE ---------- */
 .sim-categorie-label {
@@ -426,7 +426,7 @@
     font-size: 0.92rem;
     line-height: 1.5;
     color: var(--white);
-    background-color: #999;
+    background-color: var(--gris-texte);
     transition: opacity 0.7s ease;
 }
 
@@ -436,13 +436,17 @@
     max-width: 100%;
 }
 
-.sim-categorie-badge.cat-rouge  { background-color: var(--sim-cat-rouge, #D32F2F); }
-.sim-categorie-badge.cat-orange { background-color: var(--sim-cat-orange, #EF6C00); }
-.sim-categorie-badge.cat-jaune  {
-    background-color: var(--sim-cat-jaune, #F0B400);
-    color: #212121;
+.sim-categorie-badge.cat-rouge  { background-color: var(--sim-cat-rouge); }
+/* Orange : ni le blanc (3,0:1) ni le navy (3,1:1) ne suffisent, texte navy foncé (4,7:1) */
+.sim-categorie-badge.cat-orange {
+    background-color: var(--sim-cat-orange);
+    color: var(--navy-fonce);
 }
-.sim-categorie-badge.cat-vert   { background-color: var(--sim-cat-vert, #2E7D32); }
+.sim-categorie-badge.cat-jaune  {
+    background-color: var(--sim-cat-jaune);
+    color: var(--navy);
+}
+.sim-categorie-badge.cat-vert   { background-color: var(--sim-cat-vert); }
 
 /* ---------- SECTION 3 : ACCORDÉON ---------- */
 .sim-section {
@@ -450,7 +454,7 @@
 }
 
 .sim-section-comprendre {
-    background-color: var(--bg-commercants, #F8F9FA);
+    background-color: var(--bleu-clair);
 }
 
 .sim-accordion-titre {
@@ -466,7 +470,7 @@
 
 .sim-accordion {
     background-color: var(--white);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--bordure);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
     overflow: hidden;
@@ -483,7 +487,7 @@
     border: none;
     font-family: inherit;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--primary-color);
     text-align: left;
     cursor: pointer;
@@ -531,7 +535,7 @@
 }
 
 .sim-expli-bloc h4 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     margin-bottom: 8px;
     font-size: 1.05rem;
 }
@@ -548,13 +552,13 @@
 
 .sim-expli-note {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--gris-texte);
 }
 
 .sim-source {
     font-size: 0.85rem;
-    color: #666;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--gris-texte);
+    border-top: 1px solid var(--bordure);
     padding-top: 16px;
 }
 
@@ -565,7 +569,7 @@
 
 /* ---------- SECTION 4 : equiprix ajuste les prix ---------- */
 .sim-section-ajustement {
-    background-color: var(--bg-why, #F0F7FF);
+    background-color: var(--bg-why);
     text-align: left;
 }
 

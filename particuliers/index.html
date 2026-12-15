@@ -7,13 +7,16 @@
     <meta property="og:image" content="https://equiprix.fr/images/OG_Page_particuliers_simulateur_niveau_de_vie.jpg" />
     <title>Simulateur de niveau de vie - equiprix</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="9e775384-e8e4-40e0-8134-9203e52e551f"></script>
-    <!-- Favicon (identique au site) -->
-    <link rel="shortcut icon" type="image/png" href="../images/favico-equiprix-32px.png" />
 
-    <!-- Google Fonts: Inter (cohérence avec le site) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicons (charte v2) -->
+    <link rel="icon" href="../images/marque/equiprix-favicon_v2_2026-12-15.ico" sizes="32x32">
+    <link rel="icon" href="../images/marque/equiprix-favicon_v2_2026-12-15.svg" type="image/svg+xml">
+    <link rel="icon" href="../images/marque/equiprix-favicon-32px_v2_2026-12-15.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../images/marque/equiprix-icone-app-180px_v2_2026-12-15.png">
+
+    <!-- Police Nunito hébergée sur le site (fonts/) : préchargement des graisses 400 et 800 -->
+    <link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- CSS : style global du site + styles du simulateur -->
     <link rel="stylesheet" href="../style.css">
@@ -24,7 +27,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="../" class="logo">
-                <img src="../images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                <img src="../images/marque/equiprix-logo-horizontal-navy_v2_2026-12-15.svg" alt="equiprix" class="logo-img" width="175" height="40">
             </a>
 
             <!-- Liens desktop -->
@@ -54,7 +57,7 @@
             <h1 class="sim-title">Quel est votre niveau de vie&nbsp;?</h1>
             <p class="sim-subtitle">
                 Indiquez votre département, la composition de votre foyer et le revenu annuel net&nbsp;:
-                le simulateur calcule votre niveau de vie, vous situe dans la population et donne votre éligibilité aux réductions avec equiprix.
+                le simulateur calcule votre niveau de vie, vous situe dans la population et donne votre éligibilité aux réductions avec <span class="marque">equiprix</span>.
             </p>
         </div>
     </header>
@@ -167,7 +170,7 @@
                     </div>
 
                     <!-- Catégorie equiprix (toujours France entière) -->
-                    <p class="sim-categorie-label">Catégorie equiprix</p>
+                    <p class="sim-categorie-label">Catégorie <span class="marque">equiprix</span></p>
                     <div class="sim-badge-wrap">
                         <p class="sim-categorie-badge" id="badge-categorie">-</p>
                     </div>
@@ -346,14 +349,14 @@
         <div class="sim-container">
             <div class="sim-ajustement-cols">
                 <div class="sim-ajustement-texte">
-                    <h2 class="section-title" id="titre-ajustement">equiprix ajuste les prix à vos revenus</h2>
+                    <h2 class="section-title" id="titre-ajustement"><span class="marque">equiprix</span> ajuste les prix à vos revenus</h2>
                     <p class="section-intro">
-                    Vous êtes dans les 60% des niveaux de vie les plus bas ? Avec equiprix, vous aurez accès à des réductions dans l'ensemble des magasins & structures partenaires.  
+                    Vous êtes dans les 60% des niveaux de vie les plus bas ? Avec <span class="marque">equiprix</span>, vous aurez accès à des réductions dans l'ensemble des magasins & structures partenaires.  
                     Proposer des réductions selon le niveau de vie, ça a un nom : <b>"tarification solidaire"</b>.
                     </p>
                     <p class="section-intro">Ce principe existe déjà dans de nombreuses structures&nbsp;: tarifs réduits
                     dans les transports, les crèches, les clubs de sport ou les musées selon vos revenus.
-                    equiprix a pour ambition d’étendre ce principe à l'ensemble des commerces&nbsp;:
+                    <span class="marque">equiprix</span> a pour ambition d’étendre ce principe à l'ensemble des commerces&nbsp;:
                     le prix affiché s’ajuste à votre niveau de vie, sans démarche compliquée !
                     </p>
                 </div>
@@ -369,7 +372,7 @@
         <div class="sim-container">
             <h2 class="section-title" id="titre-participer">Vous pouvez participer&nbsp;!</h2>
             <p class="section-intro">
-                equiprix sera disponible à partir de début 2027. En attendant, vous pouvez
+                <span class="marque">equiprix</span> sera disponible à partir de début 2027. En attendant, vous pouvez
                 <strong>soutenir le projet en participant à l’enquête</strong>&nbsp;:
             </p>
             <div class="section-cta">
@@ -383,13 +386,13 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="../images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                    <img src="../images/marque/equiprix-logo-horizontal-blanc_v2_2026-12-15.svg" alt="equiprix" class="logo-img" width="175" height="40">
                 </div>
                 <ul class="footer-liens" aria-label="Contact et informations légales">
                     <li><a href="mailto:contact@equiprix.fr">Nous contacter</a></li>
                     <li><a href="/mentions-legales/">Mentions légales</a></li>
                 </ul>
-                <p class="copyright"><span>&reg; 2026 equiprix ·</span> <span>Images libres de droits glanées sur flaticon</span></p>
+                <p class="copyright"><span>&reg; 2026 <span class="marque">equiprix</span> ·</span> <span>Images libres de droits glanées sur flaticon</span></p>
             </div>
         </div>
     </footer>

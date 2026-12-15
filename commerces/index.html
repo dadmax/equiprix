@@ -7,12 +7,16 @@
     <meta property="og:image" content="https://equiprix.fr/images/OG_equiprix_adapter_les_tarifs_pour_les_commerces.jpg" />
     <title>equiprix, la tarification solidaire dans votre commerce</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="9e775384-e8e4-40e0-8134-9203e52e551f"></script>
-    <link rel="shortcut icon" type="image/png" href="../images/favico-equiprix-32px.png" />
 
-    <!-- Google Fonts: Inter (cohérence avec le site) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicons (charte v2) -->
+    <link rel="icon" href="../images/marque/equiprix-favicon_v2_2026-12-15.ico" sizes="32x32">
+    <link rel="icon" href="../images/marque/equiprix-favicon_v2_2026-12-15.svg" type="image/svg+xml">
+    <link rel="icon" href="../images/marque/equiprix-favicon-32px_v2_2026-12-15.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../images/marque/equiprix-icone-app-180px_v2_2026-12-15.png">
+
+    <!-- Police Nunito hébergée sur le site (fonts/) : préchargement des graisses 400 et 800 -->
+    <link rel="preload" href="../fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- CSS : style global du site + styles du simulateur -->
     <link rel="stylesheet" href="../style.css">
@@ -23,7 +27,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="../" class="logo">
-                <img src="../images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                <img src="../images/marque/equiprix-logo-horizontal-navy_v2_2026-12-15.svg" alt="equiprix" class="logo-img" width="175" height="40">
             </a>
             <div class="nav-links">
                 <a href="../">Accueil</a>
@@ -45,7 +49,7 @@
     <header class="sim-hero">
         <div class="sim-container">
             <h1 class="sim-title">Des réductions qui font du bien à vos clients et à votre commerce</h1>
-            <p class="sim-hero-sous-titre" id="hero-sous-titre">Avec equiprix, chaque client paie selon ses moyens : la tarification solidaire, c'est adapter le prix à la capacité financière de chacun. Vous pouvez ainsi proposer des réductions aux clients aux niveaux de vie les plus bas, ciblées sur ceux qui en ont le plus besoin pour passer la porte de votre commerce.</p>
+            <p class="sim-hero-sous-titre" id="hero-sous-titre">Avec <span class="marque">equiprix</span>, chaque client paie selon ses moyens : la tarification solidaire, c'est adapter le prix à la capacité financière de chacun. Vous pouvez ainsi proposer des réductions aux clients aux niveaux de vie les plus bas, ciblées sur ceux qui en ont le plus besoin pour passer la porte de votre commerce.</p>
             <div class="sim-hero-cta">
                 <a class="btn-primary" href="https://c1b33ef6.sibforms.com/v2/serve/MUIFABoTZAZm2nLkI3qmS4YKz4ecgIgfSjTbg6z3r9_NhE0LCttr4qDRNaJEpaOPooFHmjxNwJdeMuVmBa86L92YWlIfDMuz-t8eUv_U9rqaxfqF2fSHhb-FX09HCGnTXw00hTysgGqMnyxIT38PNlghrPkGulsAqRVaZwKMykCud6SpN1ZHzfqtq38_xld0kPmk3ibYCSYWg1P7Rg==" target="_blank" rel="noopener noreferrer">Nous contacter</a>
                 <a class="btn-secondaire" href="#simulateur">Lancer la simulation</a>
@@ -198,7 +202,7 @@
                         <div class="sim-couloir sim-couloir-eligibles">
                             <p class="sim-couloir-titre">
                                 <span class="sim-couloir-dot sim-dot-eligibles" aria-hidden="true"></span>
-                                Foyers éligibles equiprix
+                                Foyers éligibles <span class="marque">equiprix</span>
                                 <span class="sim-couloir-plage">- les 60&nbsp;% de niveaux de vie les plus bas</span>
                             </p>
                             <div class="sim-field">
@@ -260,7 +264,7 @@
                             <span class="sim-recap-valeur" id="recap-pertes">-</span>
                         </li>
                         <li>
-                            <span>Frais de service equiprix <span id="frais-mention"></span></span>
+                            <span>Frais de service <span class="marque">equiprix</span> <span id="frais-mention"></span></span>
                             <button type="button" class="sim-info-btn" data-info="frais" aria-label="Formule des frais de service">ⓘ</button>
                             <span class="sim-recap-valeur" id="recap-frais">-</span>
                         </li>
@@ -324,12 +328,12 @@
                 <article class="ccm-etape">
                     <div class="ccm-phone"><img id="ccm-img-1" src="images/app-commercant-2.jpg" alt="Maquette de l'appli equiprix : en caisse, le client scanne le QR code, equiprix vérifie sa catégorie et calcule le prix réduit" loading="lazy"></div>
                     <h3 id="ccm-titre-1">Vérifiez les réductions en caisse</h3>
-                    <p id="ccm-texte-1">En caisse, le client scanne un QR code sur votre application equiprix : equiprix vérifie directement sa catégorie et son niveau de revenu certifié, puis calcule le prix avec réduction.</p>
+                    <p id="ccm-texte-1">En caisse, le client scanne un QR code sur votre application <span class="marque">equiprix</span> : <span class="marque">equiprix</span> vérifie directement sa catégorie et son niveau de revenu certifié, puis calcule le prix avec réduction.</p>
                 </article>
                 <article class="ccm-etape">
                     <div class="ccm-phone"><img id="ccm-img-2" src="images/app-commercant-3.jpg" alt="Maquette de l'appli equiprix : validation de la vente et tableau de bord mensuel du commerçant" loading="lazy"></div>
-                    <h3 id="ccm-titre-2">Vous validez, equiprix s'occupe du reste</h3>
-                    <p id="ccm-texte-2">L'encaissement se fait comme d'habitude. equiprix calcule les frais de service et vous détaille chaque mois les clients attirés et l'impact sur votre marge.</p>
+                    <h3 id="ccm-titre-2">Vous validez, <span class="marque">equiprix</span> s'occupe du reste</h3>
+                    <p id="ccm-texte-2">L'encaissement se fait comme d'habitude. <span class="marque">equiprix</span> calcule les frais de service et vous détaille chaque mois les clients attirés et l'impact sur votre marge.</p>
                 </article>
             </div>
             <button type="button" class="ccm-arrow ccm-next" aria-label="Étape suivante">›</button>
@@ -344,12 +348,12 @@
             <div class="engagement-grid">
                 <div class="engagement-texte">
                     <p class="engagement-stat"><strong id="engagement-stat">90&nbsp;%</strong> <span id="engagement-stat-legende">des clients ont une réaction de soutien envers un commerce qui pratique la tarification solidaire. 26&nbsp;% déclarent y aller davantage pour soutenir le modèle, et 32&nbsp;% déclarent recommander le commerce à leur entourage.</span></p>
-                    <p id="engagement-texte">Afficher votre engagement solidaire, c'est le faire rayonner : auprès de vos clients - effets de bouche-à-oreille - et auprès de vos employés, fiers de travailler pour un commerce engagé. Le badge « Commerce engagé equiprix » vous est fourni pour votre vitrine et votre fiche dans l'appli : les ménages qui cherchent des commerces engagés vous trouvent directement, sans surcoût.</p>
+                    <p id="engagement-texte">Afficher votre engagement solidaire, c'est le faire rayonner : auprès de vos clients - effets de bouche-à-oreille - et auprès de vos employés, fiers de travailler pour un commerce engagé. Le badge « Commerce engagé <span class="marque">equiprix</span> » vous est fourni pour votre vitrine et votre fiche dans l'appli : les ménages qui cherchent des commerces engagés vous trouvent directement, sans surcoût.</p>
                 </div>
             </div>
             <div class="marketing-bloc">
-                <h3 id="marketing-titre">equiprix gère le marketing pour vous</h3>
-                <p id="marketing-texte">Votre vitrine parle dans la rue devant chez vous ; une réduction diffusée sur equiprix parle à des milliers de ménages autour de chez vous. equiprix assure la visibilité de votre commerce et l'acquisition de clients, sans surcoût supplémentaire : uniquement sur la base des réductions que vous mettez en œuvre.</p>
+                <h3 id="marketing-titre"><span class="marque">equiprix</span> gère le marketing pour vous</h3>
+                <p id="marketing-texte">Votre vitrine parle dans la rue devant chez vous ; une réduction diffusée sur <span class="marque">equiprix</span> parle à des milliers de ménages autour de chez vous. <span class="marque">equiprix</span> assure la visibilité de votre commerce et l'acquisition de clients, sans surcoût supplémentaire : uniquement sur la base des réductions que vous mettez en œuvre.</p>
             </div>
             </div>
         </section>
@@ -365,7 +369,7 @@
                     <span id="tar-frais-legende">du CA généré, après réduction</span>
                 </div>
                 <div class="tar-texte">
-                    <p class="tar-ligne" id="tar-commission">equiprix ne prélève de commission que lorsqu'un client bénéficie d'une remise equiprix dans votre commerce.</p>
+                    <p class="tar-ligne" id="tar-commission"><span class="marque">equiprix</span> ne prélève de commission que lorsqu'un client bénéficie d'une remise <span class="marque">equiprix</span> dans votre commerce.</p>
                     <p class="tar-ligne" id="tar-frais">Quand le flux de clients est très important, un plafond mensuel est appliqué en fonction de la taille du commerce. Aucun frais n'est facturé sur les foyers non éligibles.</p>
                 </div>
             </div>
@@ -379,13 +383,13 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="../images/logo-equiprix.svg" alt="Logo equiprix" class="logo-img">
+                    <img src="../images/marque/equiprix-logo-horizontal-blanc_v2_2026-12-15.svg" alt="equiprix" class="logo-img" width="175" height="40">
                 </div>
                 <ul class="footer-liens" aria-label="Contact et informations légales">
                     <li><a href="mailto:contact@equiprix.fr">Nous contacter</a></li>
                     <li><a href="/mentions-legales/">Mentions légales</a></li>
                 </ul>
-                <p class="copyright"><span>&reg; 2026 equiprix ·</span> <span>Images libres de droits glanées sur flaticon</span></p>
+                <p class="copyright"><span>&reg; 2026 <span class="marque">equiprix</span> ·</span> <span>Images libres de droits glanées sur flaticon</span></p>
             </div>
         </div>
     </footer>

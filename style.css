@@ -1,22 +1,133 @@
 /* ============================================
+   POLICE : Nunito (licence OFL, fonts/OFL.txt), hébergée sur le site.
+   Graisses 400, 600, 700, 800 ; jeux latin + latin-ext (fichiers
+   @fontsource/nunito 5.3.1). Le navigateur ne télécharge que les
+   jeux dont il a besoin (unicode-range).
+   ============================================ */
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/nunito-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/nunito-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/nunito-latin-ext-600-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/nunito-latin-600-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/nunito-latin-ext-700-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/nunito-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/nunito-latin-ext-800-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/nunito-latin-800-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================
    VARIABLES CSS
+   Charte equiprix v2 (15/12/2026) - référence : page Notion
+   « Brand, marque, identité visuelle ».
    ============================================ */
 :root {
-    --primary-color: #1E90FF;
-    --secondary-color: #FF6B35;
-    --light-gray: #F8F9FA;
-    --dark-gray: #333;
-    --white: #FFFFFF;
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+    /* --- Couleurs de marque --- */
+    --navy: #1B4E58;          /* logo, texte, titres, fonds forts */
+    --teal: #1F6F80;          /* couleur principale : boutons, liens */
+    --bleu-clair: #EEF8FB;    /* fonds clairs */
+    --blanc: #FFFFFF;
+    --cyan: #40BAD2;          /* DÉCORATIF SEULEMENT : jamais texte ni icône seule (2,3:1) */
+    --palier-rouge: #D5393D;
+    --palier-orange: #EE7008;
+    --palier-jaune: #FAB900;
+
+    /* --- Nuances dérivées (fonctionnelles) --- */
+    --teal-fonce: #175A68;    /* survols (7,8:1 sur blanc) */
+    --navy-fonce: #102F35;    /* texte sur l'orange des paliers (4,7:1) */
+    --gris-texte: #51666B;    /* textes secondaires (6,1:1 blanc, 5,6:1 bleu clair) */
+    --bordure-champ: #7E9499; /* contour des champs de saisie (3,2:1 sur blanc) */
+    --bordure: #DDE4E6;       /* séparateurs décoratifs */
+
+    /* --- Couleurs sémantiques hors charte (en attente de l'étape 2 « Couleurs ») --- */
+    --palier-vert: #2E7D32;   /* catégorie verte (non définie par la charte) */
+    --succes: #2E7D32;        /* résultat positif */
+    --erreur: #C62828;        /* erreur / résultat négatif (distinct du rouge palier) */
+    --erreur-fond: #F9EAEA;
+
+    /* --- Teintes des paliers (mélange avec le blanc) ---
+       -clair (25 %) : bandes de jauge, légendes ; -fond (≈ 10 %) : blocs */
+    --palier-rouge-clair: #F4CECE;
+    --palier-orange-clair: #FBDBC1;
+    --palier-jaune-clair: #FEEEBF;
+    --palier-vert-clair: #CBDECC;
+    --palier-rouge-fond: #FBEBEC;
+    --palier-orange-fond: #FDF1E6;
+    --palier-jaune-fond: #FEF8E6;
+    --palier-vert-fond: #EEF5EF;
+
+    /* --- Rôles (noms historiques, pointés vers la charte) --- */
+    --primary-color: var(--teal);
+    --secondary-color: var(--teal-fonce);  /* anciens accents orange */
+    --light-gray: var(--bleu-clair);
+    --dark-gray: var(--navy);              /* texte courant et titres */
+    --white: var(--blanc);
+    --shadow: 0 4px 6px rgba(27, 78, 88, 0.10);
+    --shadow-hover: 0 6px 12px rgba(27, 78, 88, 0.15);
     --border-radius: 8px;
     --transition: all 0.3s ease;
-    
-    /* Couleurs de fond pour les sections */
-    --bg-why: #F0F7FF;
-    --bg-particuliers: #FFFFFF;
-    --bg-commercants: #F8F9FA;
-    --bg-collectivites: #E6F2FF;
+
+    /* Couleurs de fond pour les sections : blanc / bleu clair en alternance */
+    --bg-why: var(--bleu-clair);
+    --bg-particuliers: var(--blanc);
+    --bg-commercants: var(--bleu-clair);
+    --bg-collectivites: var(--blanc);
+
+    /* Polices */
+    --font-texte: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ============================================
@@ -33,11 +144,47 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-texte);
+    font-weight: 400;
     line-height: 1.6;
     color: var(--dark-gray);
     background-color: var(--white);
     overflow-x: hidden;
+}
+
+/* Les contrôles de formulaire n'héritent pas de la police par défaut */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* Titres et accroches : Nunito ExtraBold (800) ; emphases : 700 */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+/* Le nom « equiprix » dans les textes (charte, décision du 15/12/2026) :
+   toujours en minuscules, Nunito Bold (700) dans le texte courant ; dans un
+   titre déjà en ExtraBold, il garde la graisse du titre. Couleur héritée. */
+.marque {
+    font-family: var(--font-texte);
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+h1 .marque, h2 .marque, h3 .marque, h4 .marque, h5 .marque, h6 .marque,
+.section-title .marque,
+.section-slogan .marque {
+    font-weight: inherit;
 }
 
 /* ============================================
@@ -49,7 +196,7 @@ body {
     background-color: var(--white);
     box-shadow: var(--shadow);
     z-index: 1000;
-    padding: 16px 0;
+    padding: 6px 0; /* + 10px de zone de protection autour du logo */
 }
 
 .nav-container {
@@ -61,15 +208,22 @@ body {
     align-items: center;
 }
 
+/* Logo (fichier SVG de la charte, jamais du texte) : 40px de haut = 175px de
+   large (minimum charte : 96px). Zone de protection = hauteur du cœur du
+   picto = 26/104 de la hauteur du logo = 10px tout autour. */
 .logo {
     display: flex;
     align-items: center;
     text-decoration: none;
+    padding: 10px;
+    margin-left: -10px; /* le logo reste aligné sur le bord du contenu */
 }
 
 .logo-img {
+    display: block;
     height: 40px;
     width: auto;
+    min-width: 96px;
 }
 
 .nav-links {
@@ -166,9 +320,9 @@ body {
 
 .section-title {
     text-align: center;
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 24px;
 }
 
@@ -176,7 +330,7 @@ body {
     text-align: center;
     color: var(--secondary-color);
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 800;
     margin-bottom: 16px;
 }
 
@@ -190,9 +344,9 @@ body {
 
 .subsection-title {
     text-align: center;
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 800;
     margin: 48px 0 32px;
 }
 
@@ -263,7 +417,7 @@ body {
 
 .hero h1 {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 24px;
     color: var(--primary-color);
 }
@@ -304,7 +458,7 @@ body {
 }
 
 .card h3 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.3rem;
     margin-bottom: 12px;
 }
@@ -338,7 +492,7 @@ body {
 }
 
 .step h3 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.3rem;
     margin-bottom: 12px;
 }
@@ -370,7 +524,7 @@ body {
 }
 
 .commercants-item h4 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.2rem;
     margin-bottom: 16px;
 }
@@ -431,7 +585,7 @@ body {
 }
 
 .pilier h3 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.3rem;
     margin-bottom: 12px;
 }
@@ -471,12 +625,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
 }
 
+/* Logo blanc (fichier dédié) ; zone de protection de 10px (hauteur du cœur) */
 .footer-logo .logo-img {
     height: 40px;
-    filter: brightness(0) invert(1);
+    box-sizing: content-box;
+    padding: 10px;
 }
 
 /* Liens du pied de page : « Nous contacter » et « Mentions légales », même
@@ -502,7 +658,9 @@ body {
 }
 
 .footer-liens a:hover {
-    color: var(--secondary-color);
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 @media (min-width: 600px) {
@@ -522,7 +680,7 @@ body {
 /* Copyright + crédit images, sur une même ligne */
 .copyright {
     margin: 0;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.75); /* 6,0:1 sur navy */
     font-size: 0.8rem;
     line-height: 1.5;
 }
@@ -550,9 +708,9 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: #1976D2;
+    background-color: var(--teal-fonce);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(30, 144, 255, 0.3);
+    box-shadow: 0 6px 12px rgba(31, 111, 128, 0.3);
 }
 
 /* ============================================
@@ -745,7 +903,7 @@ body {
     border-radius: 50%;
     border: none;
     padding: 0;
-    background: #C7D9F2;
+    background: var(--bordure-champ);
     cursor: pointer;
     transition: var(--transition);
 }
@@ -787,9 +945,9 @@ body {
 }
 
 .ccm-etape h3 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 8px;
 }
 

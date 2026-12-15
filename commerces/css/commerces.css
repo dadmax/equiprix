@@ -9,18 +9,19 @@
 
 /* Couleurs des catégories equiprix */
 :root {
-    --cat-rouge: #D32F2F;
-    --cat-orange: #F57C00;
-    --cat-jaune: #F9A825;
-    --cat-verte: #388E3C;
-    --cat-eligibles: #6A1B9A;
-    --cat-rouge-fond: #FDECEA;
-    --cat-orange-fond: #FFF3E0;
-    --cat-jaune-fond: #FFF8E1;
-    --cat-verte-fond: #E8F5E9;
-    --cat-eligibles-fond: #F3E5F5;
-    --resultat-positif: #2E7D32;
-    --resultat-negatif: #C62828;
+    /* Paliers de la charte (variables définies dans ../style.css) */
+    --cat-rouge: var(--palier-rouge);
+    --cat-orange: var(--palier-orange);
+    --cat-jaune: var(--palier-jaune);
+    --cat-verte: var(--palier-vert);        /* hors charte, en attente */
+    --cat-eligibles: var(--teal);           /* super-catégorie « foyers éligibles » */
+    --cat-rouge-fond: var(--palier-rouge-fond);
+    --cat-orange-fond: var(--palier-orange-fond);
+    --cat-jaune-fond: var(--palier-jaune-fond);
+    --cat-verte-fond: var(--palier-vert-fond);
+    --cat-eligibles-fond: var(--bleu-clair);
+    --resultat-positif: var(--succes);
+    --resultat-negatif: var(--erreur);
 }
 
 /* ---------- En-tête ---------- */
@@ -37,9 +38,9 @@
 }
 
 .sim-title {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.8rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 16px;
 }
 
@@ -57,7 +58,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border: 2px solid #D0D5DD;
+    border: 2px solid var(--bordure-champ);
     border-radius: 999px;
     padding: 6px 14px;
     cursor: pointer;
@@ -133,16 +134,16 @@
 
 .sim-section-basse {
     background-color: transparent; /* le fond pleine largeur vient du bloc #simulateur */
-    border-top: 1px solid #EAECF0;
+    border-top: 1px solid var(--bordure);
 }
 
 /* main n'est plus un conteneur : chaque section de page embarque son propre
    .sim-container, ce qui permet des fonds pleine largeur (#simulateur, #engagement) */
 
 .sim-section-titre {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 16px;
 }
 
@@ -186,9 +187,9 @@
 }
 
 .sim-zone-titre {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 12px;
 }
 
@@ -209,7 +210,7 @@
 .sim-select {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #D0D5DD;
+    border: 1px solid var(--bordure-champ);
     border-radius: var(--border-radius);
     font-family: inherit;
     font-size: 1rem;
@@ -222,17 +223,17 @@
 .sim-select:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(31, 111, 128, 0.2); /* halo teal */
 }
 
 .sim-help {
     font-size: 0.8rem;
-    color: #667085;
+    color: var(--gris-texte);
     margin-top: 4px;
 }
 
 .sim-fieldset {
-    border: 1px solid #EAECF0;
+    border: 1px solid var(--bordure);
     border-radius: var(--border-radius);
     padding: 12px 16px;
     margin-bottom: 12px;
@@ -255,7 +256,7 @@
     list-style: none;
     margin: 4px 0 0;
     padding: 0;
-    border: 1px solid #D0D5DD;
+    border: 1px solid var(--bordure-champ);
     border-radius: var(--border-radius);
     background: var(--white);
     max-height: 240px;
@@ -292,7 +293,7 @@
 
 .sim-cp-detail {
     font-size: 0.85rem;
-    color: #667085;
+    color: var(--gris-texte);
 }
 
 /* ---------- Barres de population : deux barres verticales côte à côte,
@@ -337,7 +338,7 @@
     margin: 0 auto;
     border-radius: 6px;
     overflow: hidden;
-    border: 1px solid #EAECF0;
+    border: 1px solid var(--bordure);
 }
 
 .sim-seg-v {
@@ -405,7 +406,7 @@
 }
 
 .sim-carte-type {
-    border: 2px solid #EAECF0;
+    border: 2px solid var(--bordure-champ);
     border-radius: var(--border-radius);
     background: var(--white);
     padding: 8px 6px;
@@ -441,7 +442,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.68rem;
-    color: #667085;
+    color: var(--gris-texte);
     margin-top: 2px;
 }
 
@@ -481,7 +482,7 @@
 }
 
 .sim-help-inline {
-    color: #667085;
+    color: var(--gris-texte);
     font-size: 0.78rem;
 }
 
@@ -522,7 +523,7 @@
 .sim-couloir-plage {
     font-weight: 400;
     font-size: 0.8rem;
-    color: #667085;
+    color: var(--gris-texte);
 }
 
 .sim-couloir-dot {
@@ -563,12 +564,12 @@
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+    border-bottom: 1px dashed var(--bordure);
     padding: 3px 0;
 }
 
 .sim-couloir-infos dt {
-    color: #667085;
+    color: var(--gris-texte);
 }
 
 .sim-couloir-infos dd {
@@ -603,7 +604,7 @@
 
 .sim-hero-chiffre {
     font-size: 1.7rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--dark-gray);
     margin: 0;
 }
@@ -621,7 +622,7 @@
 
 .sim-hero-ref {
     font-size: 0.85rem;
-    color: #667085;
+    color: var(--gris-texte);
     margin-top: 4px;
 }
 
@@ -646,7 +647,7 @@
     align-items: center;
     gap: 8px;
     padding: 6px 0;
-    border-bottom: 1px solid #EAECF0;
+    border-bottom: 1px solid var(--bordure);
     font-size: 0.9rem;
 }
 
@@ -720,7 +721,7 @@
 .sim-table td {
     text-align: right;
     padding: 6px 8px;
-    border-bottom: 1px solid #EAECF0;
+    border-bottom: 1px solid var(--bordure);
 }
 
 .sim-table th:first-child,
@@ -729,7 +730,7 @@
 }
 
 .sim-table thead th {
-    color: #667085;
+    color: var(--gris-texte);
     font-weight: 600;
 }
 
@@ -742,7 +743,7 @@
 
 /* Suggestion */
 .sim-suggestion {
-    background-color: var(--bg-collectivites);
+    background-color: var(--bleu-clair);
     border-radius: var(--border-radius);
     padding: 10px 14px;
     font-size: 0.88rem;
@@ -758,13 +759,13 @@
 }
 
 .sim-btn-secondaire {
-    background-color: #EAECF0;
-    color: #667085;
+    background-color: var(--bordure);
+    color: var(--gris-texte);
     cursor: not-allowed;
 }
 
 .sim-btn-secondaire:hover {
-    background-color: #EAECF0;
+    background-color: var(--bordure);
     transform: none;
     box-shadow: none;
 }
@@ -822,7 +823,7 @@
 .sim-note {
     text-align: center;
     font-size: 0.85rem;
-    color: #667085;
+    color: var(--gris-texte);
     font-style: italic;
 }
 
@@ -864,9 +865,20 @@ select:focus-visible {
     justify-content: center;
     font-size: 0.68rem;
     font-weight: 700;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    color: var(--white);
+    text-shadow: 0 1px 2px rgba(16, 47, 53, 0.45);
     pointer-events: none;
+}
+
+/* Orange et jaune : texte sombre (le blanc n'atteint pas le contraste requis) */
+.sim-seg-v-orange .sim-seg-val {
+    color: var(--navy-fonce);
+    text-shadow: none;
+}
+
+.sim-seg-v-jaune .sim-seg-val {
+    color: var(--navy);
+    text-shadow: none;
 }
 
 /* Actions à droite de l'en-tête « Simulation » : badge + reset + toggle expert */
@@ -880,9 +892,9 @@ select:focus-visible {
 .sim-badge-modifie {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #8a5a00;
-    background: #FFF4D6;
-    border: 1px solid #F0D48A;
+    color: var(--navy);
+    background: var(--palier-jaune-fond);
+    border: 1px solid var(--palier-jaune);
     border-radius: 999px;
     padding: 4px 10px;
 }
@@ -988,7 +1000,7 @@ button.btn-secondaire {
     margin: 16px auto 0;
     padding: 0 0 24px;
     font-size: 0.85rem;
-    color: #667085;
+    color: var(--gris-texte);
 }
 
 .sim-sources-details summary {
@@ -1056,7 +1068,7 @@ button.btn-secondaire {
 .engagement-stat strong {
     display: block;
     font-size: 3rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--primary-color);
     line-height: 1.1;
     margin-bottom: 4px;
@@ -1101,7 +1113,7 @@ button.btn-secondaire {
 .tar-kpi strong {
     display: block;
     font-size: 3.5rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--primary-color);
     line-height: 1.1;
 }
@@ -1128,7 +1140,7 @@ button.btn-secondaire {
     margin: 16px auto 0;
     text-align: center;
     font-size: 0.85rem;
-    color: #666;
+    color: var(--gris-texte);
 }
 
 .tar-cgu a {
@@ -1137,13 +1149,13 @@ button.btn-secondaire {
 }
 
 .tar-cgu a:hover {
-    color: var(--primary-color);
+    color: var(--teal-fonce);
 }
 
 /* Bloc marketing « equiprix gère le marketing pour vous » - dans #engagement (fond blanc) */
 .marketing-bloc {
     background: var(--bg-why);
-    border: 1px solid #D6E8FF;
+    border: 1px solid var(--bordure);
     border-radius: var(--border-radius);
     padding: 24px;
     max-width: 1000px;
@@ -1151,9 +1163,9 @@ button.btn-secondaire {
 }
 
 .marketing-bloc h3 {
-    color: var(--primary-color);
+    color: var(--dark-gray);
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 8px;
 }
 
