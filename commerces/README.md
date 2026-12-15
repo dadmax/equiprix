@@ -22,7 +22,7 @@ masqué sur desktop) :
 2. « Vérifiez les réductions en caisse » (QR + catégorie/revenu certifié),
 3. « Vous validez, equiprix s'occupe du reste ») → « Engagement » (stat 90 % + **bloc marketing « equiprix gère le
 marketing pour vous »** ; le badge « Commerce engagé » a été retiré de la page) → « Tarification » (sous-titre « Aligné avec vos intérêts, aligné avec
-l'intérêt général », gros KPI « 3 % du CA généré » à gauche sur desktop / en premier
+l'intérêt général », gros KPI « 3 % du CA généré, après réduction » à gauche sur desktop / en premier
 sur mobile, commission conditionnelle, plafond mensuel évoqué sans montant
 (« en fonction de la taille du commerce ») ; taux lu dans `parametres`).
 Textes marketing **en dur dans `index.html`** ; vraies maquettes d'appli dans
@@ -127,14 +127,15 @@ Toutes les évolutions métier se font **uniquement** par édition de
 - **Ajuster les uplifts** : lignes de `matriceUplift` (la liste `reductions`
   définit les paliers ; l'uplift s'interpole linéairement entre deux paliers) ;
 - **Ajuster les paramètres** : bloc `parametres` (taux de capture,
-  `tauxFraisService` = 3 % du panier avant remise, cap mensuel des frais).
+  `tauxFraisService` = 3 % du CA généré après réduction, cap mensuel des frais).
 
 Règles des frais de service (décision métier, dans `js/calculs.js`) :
 - la **catégorie verte n'est jamais facturée** (`fraisBrut = 0`) ;
 - les frais portent sur rouge/orange/jaune, et seulement sur une catégorie
   dont la réduction est > 0 % (passage **avec remise**) :
-  `tauxFraisService × panier de la catégorie × (passages réels × tauxCapture + clients en plus)`
-  (modèle « 3 % du panier avant remise », décembre 2026 ; remplace 0,50 €/passage) ;
+  `tauxFraisService × panier de la catégorie × (1 − réduction) × (passages réels × tauxCapture + clients en plus)`
+  (modèle « 3 % du CA généré après réduction », CGU commerçants v2 du 15/12/2026 ;
+  remplace 3 % du panier avant remise, lui-même ayant remplacé 0,50 €/passage) ;
 - **cap global** `capFraisServiceMensuel` (100 €/mois) : si le brut dépasse le
   cap, le plafond est **ventilé au pro-rata des frais bruts entre
   rouge/orange/jaune** (`parCategorie[c].frais`) - c'est ce montant `frais`

@@ -141,14 +141,14 @@ async function main() {
         && d.querySelector(".sim-barres-cote-a-cote") !== null
         && d.querySelectorAll(".sim-barre-verticale").length === 2);
 
-    // Impact net ≈ 343,47 € (tolérance ±1 €) - frais 3 % du panier avant
-    // remise = 90,31 € (calcul à la main dans tests/test-calculs.js)
+    // Impact net ≈ 352,51 € (tolérance ±1 €) - frais 3 % du CA généré après
+    // réduction = 81,27 € (calcul à la main dans tests/test-calculs.js)
     const impact = d.getElementById("impact-net").textContent;
     const valeur = lireEuro(impact);
-    verifier("Impact net ≈ 343,47 € (±1 €)", valeur !== null && Math.abs(valeur - 343.47) < 1.0, `lu : ${impact}`);
+    verifier("Impact net ≈ 352,51 € (±1 €)", valeur !== null && Math.abs(valeur - 352.51) < 1.0, `lu : ${impact}`);
     verifier("Signe + devant le montant", impact.startsWith("+"), impact);
-    verifier("Ratio ≈ +3,8 % de la marge",
-        d.getElementById("impact-ratio").textContent.includes("3,8"),
+    verifier("Ratio ≈ +3,9 % de la marge",
+        d.getElementById("impact-ratio").textContent.includes("3,9"),
         d.getElementById("impact-ratio").textContent);
     verifier("Marge de référence affichée",
         d.getElementById("marge-ref").textContent.includes("9"),
@@ -166,8 +166,8 @@ async function main() {
     verifier("Marges sup ≈ 489,59 € (±1,10)",
         Math.abs(lireEuro(d.getElementById("recap-marges").textContent) - 489.59) < 1.10,
         d.getElementById("recap-marges").textContent);
-    verifier("Frais ≈ 90,31 € (3 % du panier avant remise), sous le plafond : pas de mention plafonnés",
-        Math.abs(lireEuro(d.getElementById("recap-frais").textContent) - 90.31) < 0.01
+    verifier("Frais ≈ 81,27 € (3 % du CA généré après réduction), sous le plafond : pas de mention plafonnés",
+        Math.abs(lireEuro(d.getElementById("recap-frais").textContent) - 81.27) < 0.01
         && !d.getElementById("frais-mention").textContent.includes("plafonn"),
         d.getElementById("recap-frais").textContent + " " + d.getElementById("frais-mention").textContent);
 
@@ -360,7 +360,7 @@ async function main() {
         && d.getElementById("tarification").contains(kpi.closest(".tar-grid"))
         && kpi.textContent.replace(/\s/g, "") === "3%"
         && !d.getElementById("tarification").textContent.includes("0,50")
-        && d.getElementById("tar-frais-legende").textContent.trim() === "du CA généré",
+        && d.getElementById("tar-frais-legende").textContent.trim() === "du CA généré, après réduction",
         kpi.closest(".tar-kpi") ? kpi.closest(".tar-kpi").textContent : "KPI absent");
     const fraisTxt = d.getElementById("tar-frais").textContent;
     const tarTexte = d.getElementById("tarification").textContent;
@@ -454,8 +454,8 @@ async function main() {
     select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
     await attendre(150);
     const impact2 = lireEuro(d.getElementById("impact-net").textContent);
-    verifier("Impact recalculé après changement (≈ 212 € à 5 %, différent de 344)",
-        impact2 !== null && Math.abs(impact2 - 344.12) > 1 && Math.abs(impact2 - 212.21) < 1, `avant 344,12 après ${impact2}`);
+    verifier("Impact recalculé après changement (≈ 215 € à 5 %, différent de 353)",
+        impact2 !== null && Math.abs(impact2 - 353.16) > 1 && Math.abs(impact2 - 214.79) < 1, `avant 353,16 après ${impact2}`);
     verifier("URL mise à jour (rr=0.05)", dom.window.location.search.includes("rr=0.05"));
 
     // ================= Mode expert =================
@@ -476,7 +476,7 @@ async function main() {
         !d.getElementById("detail-categories").hidden
         && d.getElementById("detail-categories-body").children.length === 4);
     // Frais par catégorie en mode expert : la verte affiche 0,00 € et le total
-    // affiché = total du récapitulatif (≈ 51,79 € à 5 %, sous le plafond)
+    // affiché = total du récapitulatif (≈ 49,20 € à 5 %, sous le plafond)
     const fraisExpert = [...d.querySelectorAll("#detail-categories-body tr")].map((tr) => ({
         nom: tr.children[0].textContent.trim(),
         frais: lireEuro(tr.children[3].textContent),
@@ -486,8 +486,8 @@ async function main() {
     verifier("Expert : catégorie Verte = 0,00 € de frais (jamais facturée)",
         !!ligneVerteExpert && ligneVerteExpert.frais === 0,
         JSON.stringify(fraisExpert));
-    verifier("Expert : Σ frais par catégorie = frais du récap (≈ 51,79 €), ≤ 100 €",
-        Math.abs(sommeFraisExpert - 51.79) < 0.05
+    verifier("Expert : Σ frais par catégorie = frais du récap (≈ 49,20 €), ≤ 100 €",
+        Math.abs(sommeFraisExpert - 49.20) < 0.05
         && Math.abs(sommeFraisExpert - lireEuro(d.getElementById("recap-frais").textContent)) < 0.05
         && fraisExpert.every((l) => l.frais <= 100),
         `Σ = ${sommeFraisExpert} ` + JSON.stringify(fraisExpert));
@@ -569,9 +569,9 @@ async function main() {
     const lignesE = [...dE.querySelectorAll("#detail-categories-body tr")];
     const fraisE = lignesE.map((tr) => lireEuro(tr.children[3].textContent));
     const sommeE = fraisE.reduce((a, v) => a + (v || 0), 0);
-    verifier("Expert, petit volume : détail affiché, frais = brut < 100 € (Σ ≈ 9,03 €) et Verte = 0,00 €",
+    verifier("Expert, petit volume : détail affiché, frais = brut < 100 € (Σ ≈ 8,13 €) et Verte = 0,00 €",
         !dE.getElementById("detail-categories").hidden && lignesE.length === 4
-        && Math.abs(sommeE - 9.03) < 0.05
+        && Math.abs(sommeE - 8.13) < 0.05
         && lireEuro(lignesE.find((tr) => tr.children[0].textContent.includes("Verte")).children[3].textContent) === 0,
         lignesE.map((tr) => tr.children[3].textContent).join(" | "));
     domE.window.close();
@@ -621,8 +621,8 @@ async function main() {
         d6.getElementById("red-eligibles").selectedOptions[0].textContent.replace(/\s/g, "") === "15%",
         d6.getElementById("red-eligibles").value);
     const impactUC = lireEuro(d6.getElementById("impact-net").textContent);
-    verifier("Impact usecase boulangerie ≈ +165 € (marge 40 % sur gâteaux, clientèle aisée, 40 achats, réduc 15 % ; frais 23,41 €, non capés)",
-        impactUC !== null && Math.abs(impactUC - 164.52) < 1.5,
+    verifier("Impact usecase boulangerie ≈ +168 € (marge 40 % sur gâteaux, clientèle aisée, 40 achats, réduc 15 % ; frais 19,90 €, non capés)",
+        impactUC !== null && Math.abs(impactUC - 168.04) < 1.5,
         `lu ${impactUC} | brut ${d6.getElementById("impact-net").textContent}`);
     verifier("Boulangerie préconfigurée selon le texte : marge 40 %, 40 passages, panier 30, clientèle essentiellement aisée, attr ×20",
         d6.getElementById("marge").value === "40"
@@ -649,8 +649,8 @@ async function main() {
     verifier("Clic coiffeur : URL contient uc=coiffeur-pessac",
         dom6.window.location.search.includes("uc=coiffeur-pessac"));
     const impactCoiffeur = lireEuro(d6.getElementById("impact-net").textContent);
-    verifier("Impact usecase coiffeur Pessac ≈ +349 € (panier 25 €, ~90 % de marge sur les coupes en plus ; frais 21,47 €, non capés, verte non facturée)",
-        impactCoiffeur !== null && Math.abs(impactCoiffeur - 348.89) < 1.5, `lu ${impactCoiffeur}`);
+    verifier("Impact usecase coiffeur Pessac ≈ +353 € (panier 25 €, ~90 % de marge sur les coupes en plus ; frais 17,18 €, non capés, verte non facturée)",
+        impactCoiffeur !== null && Math.abs(impactCoiffeur - 353.18) < 1.5, `lu ${impactCoiffeur}`);
     dom6.window.close();
 
     // ================= Usecase restaurant + bascule sur saisie manuelle =================
@@ -679,8 +679,8 @@ async function main() {
         narrCoiffeur.slice(0, 80));
     domN.window.close();
     const impactResto = lireEuro(d8.getElementById("impact-net").textContent);
-    verifier("Impact usecase restaurant \u2248 +110 \u20ac (repas 20 \u20ac, client\u00e8le un peu ais\u00e9e, r\u00e9duc 30 % ; frais 40,32 \u20ac, non cap\u00e9s)",
-        impactResto !== null && Math.abs(impactResto - 110.43) < 1.5, `lu ${impactResto}`);
+    verifier("Impact usecase restaurant \u2248 +123 \u20ac (repas 20 \u20ac, client\u00e8le un peu ais\u00e9e, r\u00e9duc 30 % ; frais 28,22 \u20ac, non cap\u00e9s)",
+        impactResto !== null && Math.abs(impactResto - 122.52) < 1.5, `lu ${impactResto}`);
     verifier("Réduction éligibles préconfigurée à 30 %",
         d8.getElementById("red-eligibles").selectedOptions[0].textContent.replace(/\s/g, "") === "30%",
         d8.getElementById("red-eligibles").value);

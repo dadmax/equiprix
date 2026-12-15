@@ -938,16 +938,16 @@
             }
         } else if (kind === "frais") {
             const p = maître.parametres;
-            texte = `Frais = ${formaterPourcent(p.tauxFraisService, 0)} du panier avant remise, pour chaque passage d'un foyer éligible avec remise (rouge, orange, jaune) : passages réels × taux de capture (${formaterPourcent(p.tauxCapture, 0)}) + clients en plus. La catégorie verte n'est jamais facturée, ni une catégorie à 0 % de réduction. Plafonnés à ${formaterEuros(p.capFraisServiceMensuel)} par mois.`;
+            texte = `Frais = ${formaterPourcent(p.tauxFraisService, 0)} du CA généré après réduction (panier moyen × (1 − réduction)), pour chaque passage d'un foyer éligible avec remise (rouge, orange, jaune) : passages réels × taux de capture (${formaterPourcent(p.tauxCapture, 0)}) + clients en plus. La catégorie verte n'est jamais facturée, ni une catégorie à 0 % de réduction. Les frais sont plafonnés chaque mois.`;
             if (etat.expert) {
                 texte += " Détail : " + CATEGORIES_REDUITES.map((c) => {
                     const r = resultat.parCategorie[c];
-                    return `${c} : ${formaterPourcent(p.tauxFraisService, 0)} × ${formaterEuros(r.panier, 2)} × ${formaterNombre(r.passagesFactures)} passages = ${formaterEuros(r.fraisBrut, 2)}`;
+                    return `${c} : ${formaterPourcent(p.tauxFraisService, 0)} × ${formaterEuros(r.panierApresRemise, 2)} × ${formaterNombre(r.passagesFactures)} passages = ${formaterEuros(r.fraisBrut, 2)}`;
                 }).join(" ; ") + ".";
             }
-            texte += ` Total avant cap : ${formaterEuros(resultat.fraisTotalBrut, 2)}.`;
+            texte += ` Total avant plafond : ${formaterEuros(resultat.fraisTotalBrut, 2)}.`;
             if (resultat.fraisCapes) {
-                texte += ` Plafond atteint : il est ventilé au pro-rata entre rouge, orange et jaune dans le détail par catégorie.`;
+                texte += ` Plafond atteint : les frais facturés sont plafonnés, ventilés au pro-rata entre rouge, orange et jaune dans le détail par catégorie.`;
             }
         } else if (kind === "passages") {
             texte = maître.textes.alertePassages || "";

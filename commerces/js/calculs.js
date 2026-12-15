@@ -158,15 +158,18 @@ function simulerMois(entree) {
         }
 
         // Frais de service par catégorie (avant cap global) : un pourcentage
-        // du panier AVANT remise, pour chaque passage d'un foyer éligible AVEC
-        // remise. Passages facturés = passages actuels qui utilisent equiprix
-        // (× taux de capture, même base que la perte) + clients en plus.
+        // du CA généré APRÈS remise (panier × (1 − réduction)), pour chaque
+        // passage d'un foyer éligible AVEC remise (CGU commerçants v2,
+        // 15/12/2026). Passages facturés = passages actuels qui utilisent
+        // equiprix (× taux de capture, même base que la perte) + clients en plus.
         // Décisions métier : la catégorie verte n'est JAMAIS facturée ; une
         // catégorie à 0 % de réduction n'est pas facturée (aucune remise).
         const passagesFactures = CATEGORIES_REDUITES.includes(c) && reductions[c] > 0
             ? passagesReels[c] * parametres.tauxCapture + clientsPlus
             : 0;
-        const fraisBrut = parametres.tauxFraisService * paniers[c] * passagesFactures;
+        const panierApresRemise = paniers[c] * (1 - (reductions[c] || 0));
+        const caFacture = panierApresRemise * passagesFactures;
+        const fraisBrut = parametres.tauxFraisService * caFacture;
 
         parCategorie[c] = {
             partClientele: partsClient[c],
@@ -181,6 +184,8 @@ function simulerMois(entree) {
             perte,
             margeSup,
             passagesFactures,
+            panierApresRemise,
+            caFacture,
             fraisBrut,
         };
     }
