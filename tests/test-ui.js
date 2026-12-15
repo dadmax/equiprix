@@ -365,7 +365,7 @@ async function main() {
     const fraisTxt = d.getElementById("tar-frais").textContent;
     const tarTexte = d.getElementById("tarification").textContent;
     verifier("Tarification : commission conditionnelle, plafond mensuel évoqué sans montant, non éligibles non facturés",
-        d.getElementById("tar-commission").textContent.includes("remise equiprix")
+        d.getElementById("tar-commission").textContent.includes("que pour les clients éligibles qu'il amène dans votre commerce")
         && !d.getElementById("tar-commission").textContent.includes("panier avant remise")
         && !fraisTxt.includes("Lors des premiers mois")
         && fraisTxt.includes("plafond mensuel est appliqué en fonction de la taille du commerce")
